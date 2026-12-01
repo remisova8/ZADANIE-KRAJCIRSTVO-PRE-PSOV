@@ -168,7 +168,7 @@ Typografia má zostať čitateľná a pokojná:
 - Ikony používaj ako jednoduché obrysové ikony bez plastického vzhľadu.
 - Ikony maj konzistentnú hrúbku 1.5–2 px.
 - Farba ikon je prevažne tmavosivá, staroružová alebo šalviová.
-- Farebnú a materiálovú možnosť zobrazuj ako kruhové vzorky.
+- Farby materiálov zobrazuj ako kruhové vzorky.
 - Medzi vzorkami nechaj viditeľný dostatočný priestor.
 - Vybranú vzorku označ tenkým tmavým alebo staroružovým orámovaním.
 
