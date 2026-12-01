@@ -79,6 +79,7 @@ function setActiveProfileForm(activeForm) {
 
 profileForms.forEach((form) => {
   form.addEventListener("focusin", () => setActiveProfileForm(form));
+  form.addEventListener("pointerenter", () => setActiveProfileForm(form));
   form.addEventListener("pointerdown", () => setActiveProfileForm(form));
 });
 
@@ -296,14 +297,37 @@ if (orderForm) {
   cursor.setAttribute("aria-hidden", "true");
   document.body.appendChild(cursor);
 
-  orderForm.addEventListener("pointerenter", () => cursor.classList.add("visible"));
-  orderForm.addEventListener("pointerleave", () => cursor.classList.remove("visible", "active"));
-  orderForm.addEventListener("pointermove", (event) => {
-    cursor.style.left = `${event.clientX}px`;
-    cursor.style.top = `${event.clientY}px`;
+  const cursorSurfaces = [orderForm, document.querySelector("#profil .profile-window")].filter(Boolean);
+  let cursorPoint = { x: 0, y: 0 };
+  let cursorFrame = 0;
+
+  const moveCursor = (event) => {
+    cursorPoint = { x: event.clientX, y: event.clientY };
+    const control = event.target instanceof Element
+      ? event.target.closest("input, select, textarea, button, a")
+      : null;
+    cursor.classList.toggle("interactive", Boolean(control));
+    cursor.classList.toggle("text-entry", Boolean(control?.matches('input:not([type="checkbox"]), textarea')));
+
+    if (cursorFrame) return;
+    cursorFrame = window.requestAnimationFrame(() => {
+      cursor.style.transform = `translate3d(${cursorPoint.x}px, ${cursorPoint.y}px, 0) translate(-50%, -50%)`;
+      cursorFrame = 0;
+    });
+  };
+
+  cursorSurfaces.forEach((surface) => {
+    surface.addEventListener("pointerenter", () => cursor.classList.add("visible"));
+    surface.addEventListener("pointerleave", () => {
+      cursor.classList.remove("visible", "active", "interactive", "text-entry");
+    });
+    surface.addEventListener("pointermove", moveCursor);
+    surface.addEventListener("pointerdown", (event) => {
+      moveCursor(event);
+      cursor.classList.add("active");
+    });
+    surface.addEventListener("pointerup", () => cursor.classList.remove("active"));
   });
-  orderForm.addEventListener("pointerdown", () => cursor.classList.add("active"));
-  orderForm.addEventListener("pointerup", () => cursor.classList.remove("active"));
 
   const updateOrderProgress = (activeIndex) => {
     orderProgress.forEach((step, stepIndex) => {
