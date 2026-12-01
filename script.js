@@ -3,10 +3,16 @@ const mainNav = document.querySelector(".main-nav");
 const profileModal = document.querySelector("#profil");
 const profileBackdrop = document.querySelector(".profile-backdrop");
 const profileClose = document.querySelector(".profile-close");
+const profileLink = document.querySelector(".profile-link");
+const accountMenu = document.querySelector("#account-menu");
+const accountMenuName = document.querySelector("#account-menu-name");
+const accountMenuEmail = document.querySelector("#account-menu-email");
+const accountLogout = document.querySelector("#account-logout");
 const profileForms = [...document.querySelectorAll(".profile-grid form")];
 const accountSuccessModal = document.querySelector("#account-success");
 const accountSuccessTitle = document.querySelector("#account-success-title");
 const accountSuccessCopy = document.querySelector("#account-success-copy");
+const accountStorageKey = "veliza-account";
 
 const routes = new Set([
   "domov",
@@ -18,6 +24,21 @@ const routes = new Set([
   "profil"
 ]);
 
+function readAuthenticatedAccount() {
+  try {
+    const account = JSON.parse(localStorage.getItem(accountStorageKey) || "null");
+    if (!account || typeof account.email !== "string") return null;
+    return {
+      name: typeof account.name === "string" && account.name.trim() ? account.name : "Zákazník",
+      email: account.email
+    };
+  } catch {
+    return null;
+  }
+}
+
+let authenticatedAccount = readAuthenticatedAccount();
+
 function setMenuOpen(open) {
   if (!mainNav || !menuToggle) return;
   mainNav.classList.toggle("open", open);
@@ -25,8 +46,61 @@ function setMenuOpen(open) {
   menuToggle.setAttribute("aria-expanded", String(open));
 }
 
+function updateAccountMenu() {
+  const signedIn = Boolean(authenticatedAccount);
+  profileLink?.classList.toggle("is-authenticated", signedIn);
+  profileLink?.setAttribute("aria-label", signedIn ? "Môj účet" : "Profil");
+  profileLink?.setAttribute("aria-expanded", String(Boolean(signedIn && accountMenu && !accountMenu.hidden)));
+  if (accountMenuName) accountMenuName.textContent = authenticatedAccount?.name ?? "";
+  if (accountMenuEmail) {
+    accountMenuEmail.textContent = authenticatedAccount?.email ?? "";
+    accountMenuEmail.href = authenticatedAccount ? `mailto:${authenticatedAccount.email}` : "#";
+  }
+}
+
+function setAuthenticatedAccount(account) {
+  authenticatedAccount = account;
+  try {
+    localStorage.setItem(accountStorageKey, JSON.stringify(account));
+  } catch {}
+  updateAccountMenu();
+}
+
+function clearAuthenticatedAccount() {
+  authenticatedAccount = null;
+  try {
+    localStorage.removeItem(accountStorageKey);
+  } catch {}
+  updateAccountMenu();
+}
+
+function openAccountMenu() {
+  if (!authenticatedAccount || !accountMenu) return;
+  accountMenu.hidden = false;
+  profileLink?.setAttribute("aria-expanded", "true");
+}
+
+function closeAccountMenu() {
+  if (!accountMenu) return;
+  accountMenu.hidden = true;
+  profileLink?.setAttribute("aria-expanded", "false");
+}
+
+function toggleAccountMenu() {
+  if (accountMenu?.hidden) openAccountMenu();
+  else closeAccountMenu();
+}
+
+updateAccountMenu();
+
+document.addEventListener("pointerdown", (event) => {
+  if (!accountMenu || accountMenu.hidden || !(event.target instanceof Element)) return;
+  if (!accountMenu.contains(event.target) && !profileLink?.contains(event.target)) closeAccountMenu();
+});
+
 function openProfile() {
   if (!profileModal) return;
+  closeAccountMenu();
   profileModal.hidden = false;
   document.body.style.overflow = "hidden";
   setActiveProfileForm(document.querySelector("#login-form"));
@@ -57,6 +131,10 @@ function showAccountSuccess(action) {
     register: {
       title: "Vitajte v rodine Veliza!",
       copy: "Registrácia prebehla úspešne. Váš účet je pripravený na používanie."
+    },
+    logout: {
+      title: "Úspešne ste sa odhlásili.",
+      copy: "Váš účet je teraz odhlásený. Budeme sa tešiť na vašu ďalšiu návštevu."
     }
   };
   const message = messages[action];
@@ -87,10 +165,12 @@ function showPage(route) {
   const currentRoute = routes.has(route) ? route : "domov";
 
   if (currentRoute === "profil") {
-    openProfile();
+    if (authenticatedAccount) openAccountMenu();
+    else openProfile();
     return;
   }
 
+  closeAccountMenu();
   closeProfile();
 
   const homeSections = [
@@ -129,7 +209,8 @@ function navigateTo(route) {
   const currentRoute = routes.has(route) ? route : "domov";
 
   if (currentRoute === "profil") {
-    openProfile();
+    if (authenticatedAccount) toggleAccountMenu();
+    else openProfile();
     return;
   }
 
@@ -181,6 +262,7 @@ profileBackdrop?.addEventListener("click", closeProfile);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    if (accountMenu && !accountMenu.hidden) closeAccountMenu();
     if (accountSuccessModal && !accountSuccessModal.hidden) closeAccountSuccess();
     if (profileModal && !profileModal.hidden) closeProfile();
   }
@@ -195,8 +277,21 @@ document.querySelector("[data-focus-register]")?.addEventListener("click", () =>
   document.querySelector("#register-form input")?.focus();
 });
 
+accountLogout?.addEventListener("click", () => {
+  closeAccountMenu();
+  clearAuthenticatedAccount();
+  navigateTo("domov");
+  showAccountSuccess("logout");
+});
+
 document.querySelector("#login-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const email = String(formData.get("email") ?? "").trim();
+  const savedName = authenticatedAccount?.email.toLowerCase() === email.toLowerCase()
+    ? authenticatedAccount.name
+    : "Zákazník";
+  setAuthenticatedAccount({ name: savedName, email });
   closeProfile();
   navigateTo("domov");
   showAccountSuccess("login");
@@ -204,6 +299,13 @@ document.querySelector("#login-form")?.addEventListener("submit", (event) => {
 
 document.querySelector("#register-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const name = [formData.get("name"), formData.get("surname")]
+    .map((part) => String(part ?? "").trim())
+    .filter(Boolean)
+    .join(" ");
+  const email = String(formData.get("email") ?? "").trim();
+  setAuthenticatedAccount({ name: name || "Zákazník", email });
   closeProfile();
   navigateTo("domov");
   showAccountSuccess("register");
@@ -256,13 +358,6 @@ colorSwatches.forEach((swatch) => {
     }
 
     updateColorFeedback(`„${colorName}“ pridaná do objednávky.`);
-  });
-});
-
-document.querySelectorAll(".factor-grid button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const active = button.classList.toggle("is-active");
-    button.setAttribute("aria-pressed", String(active));
   });
 });
 

@@ -29,13 +29,25 @@
       <a href="#cennik">Cenník</a>
     </nav>
 
-    <a class="profile-link" href="#profil" aria-label="Profil">
+    <a class="profile-link" href="#profil" aria-label="Profil" aria-haspopup="true" aria-controls="account-menu" aria-expanded="false">
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="24" r="21" fill="#fff" stroke="#75866b" stroke-width="3"/>
         <circle cx="24" cy="18" r="7" fill="#75866b"/>
         <path d="M10 38c2-9 8-12 14-12s12 3 14 12" fill="#75866b"/>
       </svg>
     </a>
+    <section class="account-menu" id="account-menu" aria-labelledby="account-menu-title" hidden>
+      <p class="account-menu-state"><span aria-hidden="true"></span>Prihlásený účet</p>
+      <h2 id="account-menu-title">Môj účet</h2>
+      <strong class="account-menu-name" id="account-menu-name"></strong>
+      <a class="account-menu-email" id="account-menu-email"></a>
+      <button class="account-menu-logout" id="account-logout" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M10 5H5v14h5m4-11 4 4-4 4m4-4H9" />
+        </svg>
+        Odhlásiť sa
+      </button>
+    </section>
   </header>
 
   <svg class="photo-filters" aria-hidden="true" focusable="false">
@@ -561,14 +573,14 @@
 
         <div class="pricing-factors">
           <h2>Faktory ovplyvňujúce cenu</h2>
-          <div class="factor-grid">
-            <button type="button" aria-pressed="false">Veľkosť psa<svg class="factor-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-paw"></use></svg></button>
-            <button type="button" aria-pressed="false">Špeciálny materiál<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-fabric"></use></svg></button>
-            <button type="button" aria-pressed="false">Špeciálne požiadavky<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-sparkles"></use></svg></button>
-            <button type="button" aria-pressed="false">Prioritné spracovanie<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg></button>
-            <button type="button" aria-pressed="false">Typ produktu<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-shirt"></use></svg></button>
-            <button type="button" aria-pressed="false">Zložitosť úprav<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-scissors"></use></svg></button>
-          </div>
+          <ul class="factor-grid">
+            <li>Veľkosť psa<svg class="factor-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-paw"></use></svg></li>
+            <li>Špeciálny materiál<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-fabric"></use></svg></li>
+            <li>Špeciálne požiadavky<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-sparkles"></use></svg></li>
+            <li>Prioritné spracovanie<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg></li>
+            <li>Typ produktu<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-shirt"></use></svg></li>
+            <li>Zložitosť úprav<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-scissors"></use></svg></li>
+          </ul>
           <div class="pricing-estimate">
             <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
               <path d="M14 20h36v30H14z" fill="#fff" stroke="#96515e" stroke-width="2.5"/>
