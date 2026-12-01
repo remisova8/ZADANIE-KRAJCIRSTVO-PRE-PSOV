@@ -724,6 +724,27 @@
     </div>
   </div>
 
+  <div class="account-success-modal" id="account-success" role="dialog" aria-modal="true" aria-labelledby="account-success-title" aria-describedby="account-success-copy" hidden>
+    <div class="account-success-backdrop"></div>
+    <section class="account-success-window">
+      <button class="account-success-close" type="button" data-close-account-success aria-label="Zavrieť potvrdenie">×</button>
+      <div class="account-success-art" aria-hidden="true">
+        <svg viewBox="0 0 160 140" focusable="false">
+          <circle class="success-art-wash" cx="80" cy="70" r="54" />
+          <circle class="success-art-outline" cx="80" cy="70" r="43" />
+          <use class="success-art-paw" href="#icon-paw" x="53" y="42" width="54" height="54" />
+          <circle class="success-art-check-bg" cx="113" cy="101" r="18" />
+          <path class="success-art-check" d="m105 101 6 6 11-13" />
+          <path class="success-art-sparkles" d="M33 53v12m-6-6h12m87-30v10m-5-5h10m4 51v9m-4.5-4.5h9" />
+        </svg>
+      </div>
+      <p class="account-success-eyebrow">Účet Veliza</p>
+      <h2 id="account-success-title">Vitajte späť!</h2>
+      <p id="account-success-copy">Prihlásenie prebehlo úspešne. Tešíme sa, že ste opäť pri nás.</p>
+      <button class="primary-button account-success-continue" type="button" data-close-account-success>Pokračovať</button>
+    </section>
+  </div>
+
   <footer class="site-footer">
     <a class="footer-brand" href="#domov" aria-label="Domov">
       <img src="img/logo.png" alt="Logo krajčírstva Veliza">

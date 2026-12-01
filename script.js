@@ -4,6 +4,9 @@ const profileModal = document.querySelector("#profil");
 const profileBackdrop = document.querySelector(".profile-backdrop");
 const profileClose = document.querySelector(".profile-close");
 const profileForms = [...document.querySelectorAll(".profile-grid form")];
+const accountSuccessModal = document.querySelector("#account-success");
+const accountSuccessTitle = document.querySelector("#account-success-title");
+const accountSuccessCopy = document.querySelector("#account-success-copy");
 
 const routes = new Set([
   "domov",
@@ -34,6 +37,36 @@ function closeProfile() {
   if (!profileModal) return;
   profileModal.hidden = true;
   document.body.style.overflow = "";
+}
+
+function closeAccountSuccess() {
+  if (!accountSuccessModal) return;
+  accountSuccessModal.hidden = true;
+  document.body.style.overflow = "";
+  document.querySelector(".profile-link")?.focus({ preventScroll: true });
+}
+
+function showAccountSuccess(action) {
+  if (!accountSuccessModal || !accountSuccessTitle || !accountSuccessCopy) return;
+
+  const messages = {
+    login: {
+      title: "Vitajte späť!",
+      copy: "Prihlásenie prebehlo úspešne. Tešíme sa, že ste opäť pri nás."
+    },
+    register: {
+      title: "Vitajte v rodine Veliza!",
+      copy: "Registrácia prebehla úspešne. Váš účet je pripravený na používanie."
+    }
+  };
+  const message = messages[action];
+  if (!message) return;
+
+  accountSuccessTitle.textContent = message.title;
+  accountSuccessCopy.textContent = message.copy;
+  accountSuccessModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  accountSuccessModal.querySelector(".account-success-close")?.focus();
 }
 
 function setActiveProfileForm(activeForm) {
@@ -146,7 +179,15 @@ profileClose?.addEventListener("click", closeProfile);
 profileBackdrop?.addEventListener("click", closeProfile);
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeProfile();
+  if (event.key === "Escape") {
+    if (accountSuccessModal && !accountSuccessModal.hidden) closeAccountSuccess();
+    if (profileModal && !profileModal.hidden) closeProfile();
+  }
+});
+
+accountSuccessModal?.querySelector(".account-success-backdrop")?.addEventListener("click", closeAccountSuccess);
+accountSuccessModal?.querySelectorAll("[data-close-account-success]").forEach((button) => {
+  button.addEventListener("click", closeAccountSuccess);
 });
 
 document.querySelector("[data-focus-register]")?.addEventListener("click", () => {
@@ -157,12 +198,14 @@ document.querySelector("#login-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   closeProfile();
   navigateTo("domov");
+  showAccountSuccess("login");
 });
 
 document.querySelector("#register-form")?.addEventListener("submit", (event) => {
   event.preventDefault();
   closeProfile();
   navigateTo("domov");
+  showAccountSuccess("register");
 });
 
 const colorSwatches = [...document.querySelectorAll(".swatch[data-color], .large-swatch[data-color]")];
