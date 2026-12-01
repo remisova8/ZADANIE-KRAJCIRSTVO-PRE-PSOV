@@ -228,8 +228,25 @@ const orderStepButtons = document.querySelectorAll(".order-step-button");
 
 if (orderForm) {
   const fieldsets = [...orderForm.querySelectorAll("fieldset")];
+  const consentControl = orderForm.querySelector('input[name="consent"]');
+  const submitButton = orderForm.querySelector('button[type="submit"]');
+  const submitButtonWrap = submitButton?.parentElement;
   let currentStep = 0;
   orderForm.noValidate = true;
+
+  const updateSubmitAvailability = () => {
+    if (!consentControl || !submitButton || !submitButtonWrap) return;
+
+    const canSubmit = consentControl.checked;
+    submitButton.disabled = !canSubmit;
+    submitButtonWrap.classList.toggle("is-disabled", !canSubmit);
+    submitButtonWrap.tabIndex = canSubmit ? -1 : 0;
+    if (canSubmit) submitButtonWrap.removeAttribute("aria-describedby");
+    else submitButtonWrap.setAttribute("aria-describedby", "order-submit-hint");
+  };
+
+  consentControl?.addEventListener("change", updateSubmitAvailability);
+  updateSubmitAvailability();
 
   const cursor = document.createElement("span");
   cursor.className = "order-cursor";

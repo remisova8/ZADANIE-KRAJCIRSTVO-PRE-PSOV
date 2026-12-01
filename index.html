@@ -525,7 +525,10 @@
           </label>
           <div class="order-step-actions">
             <button class="order-step-control order-step-back" type="button" data-order-previous>Späť</button>
-            <button class="primary-button dark-button" type="submit" disabled>Dokončiť objednávku</button>
+            <span class="order-submit-wrap" tabindex="0" aria-describedby="order-submit-hint">
+              <button class="primary-button dark-button" type="submit" disabled>Dokončiť objednávku</button>
+              <span class="order-submit-hint" id="order-submit-hint" role="tooltip">Na dokončenie objednávky najprv súhlaste s podmienkami.</span>
+            </span>
           </div>
         </fieldset>
       </form>

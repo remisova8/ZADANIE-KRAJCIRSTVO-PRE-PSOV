@@ -2140,6 +2140,56 @@ a {
   opacity: .76;
 }
 
+.order-submit-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  max-width: 250px;
+}
+
+.order-submit-wrap .dark-button {
+  max-width: none;
+}
+
+.order-step-actions .order-submit-wrap {
+  margin-left: auto;
+}
+
+.order-submit-wrap:focus-visible {
+  outline: 2px solid #617657;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.order-submit-hint {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 40px));
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #484848;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+  pointer-events: none;
+}
+
+.order-submit-wrap.is-disabled:hover .order-submit-hint,
+.order-submit-wrap.is-disabled:focus .order-submit-hint {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
 .pricing-page {
   position: relative;
   isolation: isolate;
