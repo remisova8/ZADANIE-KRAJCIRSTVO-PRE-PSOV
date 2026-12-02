@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krajčírstvo pre psov Veliza</title>
   <meta name="theme-color" content="#96515e">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=2">
-  <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg?v=2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg?v=4">
+  <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=39">
 </head>
 <body>
   <header class="site-header">
@@ -35,6 +35,7 @@
         <circle cx="24" cy="18" r="7" fill="#75866b"/>
         <path d="M10 38c2-9 8-12 14-12s12 3 14 12" fill="#75866b"/>
       </svg>
+      <span class="profile-status-dot" aria-hidden="true"></span>
     </a>
     <section class="account-menu" id="account-menu" aria-labelledby="account-menu-title" hidden>
       <p class="account-menu-state"><span aria-hidden="true"></span>Prihlásený účet</p>
@@ -119,7 +120,7 @@
   <main id="domov">
     <section class="hero">
       <div class="hero-copy">
-        <p class="hero-eyebrow">VELIZA · ATELIÉR NA MIERU</p>
+        <p class="hero-eyebrow"><span>KRAJČÍRSTVO</span><strong>VELIZA</strong><small>· ATELIÉR NA MIERU ·</small></p>
         <h1>Oblečenie, ktoré sedí ich svetu.</h1>
         <p>Ručne šité kabátiky, svetre a doplnky pre psy s jedinečnou stavbou tela. Z pohodlia, strihu a materiálu vytvoríme kus, ktorý bude skutočne váš.</p>
         <div class="hero-actions">
@@ -192,12 +193,107 @@
 
     <section class="realization" id="objednavka">
       <div class="realization-copy">
-        <h2><span class="heading-icon heading-icon-needle" aria-hidden="true">⌁</span>NECHAJTE SVOJU PREDSTAVU STAŤ SA REALITOU</h2>
+        <h2 class="realization-title">
+          <svg class="title-paw title-paw-left" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <ellipse cx="11" cy="17" rx="5" ry="7"/>
+            <ellipse cx="21" cy="12" rx="5" ry="7"/>
+            <ellipse cx="31" cy="12" rx="5" ry="7"/>
+            <ellipse cx="39" cy="17" rx="5" ry="7"/>
+            <path d="M24 20c-7 0-12 6-12 13 0 5 4 8 9 6 2-.8 4-.8 6 0 5 2 9-1 9-6 0-7-5-13-12-13z"/>
+          </svg>
+          <span>NECHAJTE SVOJU PREDSTAVU STAŤ SA REALITOU</span>
+          <svg class="title-paw title-paw-right" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <ellipse cx="11" cy="17" rx="5" ry="7"/>
+            <ellipse cx="21" cy="12" rx="5" ry="7"/>
+            <ellipse cx="31" cy="12" rx="5" ry="7"/>
+            <ellipse cx="39" cy="17" rx="5" ry="7"/>
+            <path d="M24 20c-7 0-12 6-12 13 0 5 4 8 9 6 2-.8 4-.8 6 0 5 2 9-1 9-6 0-7-5-13-12-13z"/>
+          </svg>
+        </h2>
         <ul>
           <li>Vyberte si farbu, látku a štýl.</li>
           <li>Zvýšok nechajte na nás.</li>
           <li>My vytvoríme kusok pre vášho psíka podľa Vás.</li>
         </ul>
+        <div class="idea-transform" aria-label="Interaktívny náhľad oblečenia pre psa">
+          <div class="idea-stage" aria-hidden="true">
+            <span class="idea-note">
+              <svg viewBox="0 0 70 70" focusable="false">
+                <defs>
+                  <linearGradient id="paperGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#fff"/>
+                    <stop offset="1" stop-color="#f3e7df"/>
+                  </linearGradient>
+                </defs>
+                <rect x="8" y="7" width="54" height="56" rx="10" fill="url(#paperGradient)" stroke="#dfbec1" stroke-width="2"/>
+                <path d="M20 23c7-8 16-8 23-2-3 9-13 15-25 12 7 1 14 5 20 12" fill="none" stroke="#96515e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M35 18c5 1 10 5 12 10" fill="none" stroke="#d5a0a7" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="20" cy="46" r="3" fill="#b87582"/>
+              </svg>
+              <small>NÁPAD</small>
+            </span>
+            <span class="idea-connector" aria-hidden="true"></span>
+            <span class="idea-fabric" aria-hidden="true">
+              <svg viewBox="0 0 70 70" focusable="false">
+                <defs>
+                  <linearGradient id="fabricGradient" x1="0" y1="0" x2=".8" y2="1">
+                    <stop stop-color="#f8dfe2"/>
+                    <stop offset=".55" stop-color="#c98b96"/>
+                    <stop offset="1" stop-color="#96515e"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="35" cy="57" rx="25" ry="5" fill="#aab09f" opacity=".25"/>
+                <path d="M14 18c12-8 30-7 43 2l-5 31c-13 8-30 7-42-1z" fill="url(#fabricGradient)" stroke="#96515e" stroke-width="1.5"/>
+                <path d="M20 21c8 7 22 9 32 2M17 31c11 8 25 10 38 2M15 41c12 8 27 10 37 2" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
+                <path d="M50 20c-5 11-7 22-5 31" fill="none" stroke="#7d4550" stroke-width="2" opacity=".28"/>
+                <circle class="fabric-thread" cx="19" cy="16" r="3" fill="#75866b"/>
+              </svg>
+              <small>LÁTKA</small>
+            </span>
+            <span class="idea-connector" aria-hidden="true"></span>
+            <span class="idea-dog" aria-hidden="true">
+              <svg class="idea-dog-illustration" viewBox="0 0 100 90" focusable="false">
+                <defs>
+                  <linearGradient id="ideaDogFur" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#fffaf2"/>
+                    <stop offset=".65" stop-color="#e8dccd"/>
+                    <stop offset="1" stop-color="#cdbda9"/>
+                  </linearGradient>
+                  <linearGradient id="ideaCoatGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="var(--idea-color, #b87582)" stop-opacity=".72"/>
+                    <stop offset="1" stop-color="var(--idea-color, #b87582)"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="50" cy="82" rx="32" ry="5" fill="#75866b" opacity=".16"/>
+                <g class="idea-dog-tail">
+                  <path d="M25 61c-11 0-17-6-18-13-1-6 4-9 8-5 4 5 3 10-1 13 5 1 10 0 15-3z" fill="#e8dccd"/>
+                  <path d="M10 46c1-3 4-5 6-3" fill="none" stroke="#cdbda9" stroke-width="1.5" stroke-linecap="round"/>
+                </g>
+                <path d="M31 37c-5 15-5 31-2 39h17V53h10v23h17c3-9 2-27-3-39z" fill="url(#ideaDogFur)" stroke="#d1c2ad" stroke-width="1"/>
+                <path d="M29 39c3-12 12-19 21-19 11 0 20 8 22 20l-8 12H37z" fill="url(#ideaDogFur)"/>
+                <path d="M31 30c-8 1-14 7-14 16 0 7 5 11 11 10l9-10zm38 0c8 1 14 7 14 16 0 7-5 11-11 10l-9-10z" fill="#cbbba6" stroke="#bdab94" stroke-width="1"/>
+                <path d="M23 37c4 5 7 8 10 10m44-10c-4 5-7 8-10 10" fill="none" stroke="#e3d6c6" stroke-width="2" stroke-linecap="round"/>
+                <path d="M34 39c3 10 9 15 16 15 8 0 14-5 17-15-4-11-9-16-17-16-7 0-13 5-16 16z" fill="#fffaf2"/>
+                <ellipse cx="42" cy="42" rx="2" ry="2.5" fill="#34312e"/>
+                <ellipse cx="58" cy="42" rx="2" ry="2.5" fill="#34312e"/>
+                <path d="M47 48c2-2 5-2 7 0-1 4-6 4-7 0z" fill="#3c3330"/>
+                <path d="M50 52c-1 4-5 5-7 2m7-2c1 4 5 5 7 2" fill="none" stroke="#b49f8b" stroke-width="1.5" stroke-linecap="round"/>
+                <path class="idea-coat" d="M30 54c7 6 13 8 20 8 8 0 14-2 21-8l5 22H25z" fill="url(#ideaCoatGradient)" stroke="#96515e" stroke-opacity=".28" stroke-width="1"/>
+                <path d="M39 62c7 3 15 3 22 0" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+                <circle cx="50" cy="67" r="2.2" fill="#fff"/>
+                <circle cx="50" cy="72" r="2.2" fill="#fff"/>
+              </svg>
+              <small>REALITA</small>
+            </span>
+          </div>
+          <div class="idea-colors" aria-label="Vyskúšajte farebný náhľad">
+            <span>Skúste farbu</span>
+            <button type="button" class="idea-color is-active" data-idea-color="#b87582" style="--swatch: #b87582" aria-label="Ružová" aria-pressed="true"></button>
+            <button type="button" class="idea-color" data-idea-color="#75866b" style="--swatch: #75866b" aria-label="Zelená" aria-pressed="false"></button>
+            <button type="button" class="idea-color" data-idea-color="#d3b27a" style="--swatch: #d3b27a" aria-label="Béžová" aria-pressed="false"></button>
+          </div>
+          <p class="idea-feedback" aria-live="polite">Náhľad: ružová</p>
+        </div>
         <a class="primary-button" href="#objednavka">PRENIESŤ NÁPAD NA REALITU</a>
       </div>
 
@@ -206,45 +302,119 @@
           <p>AKO VZNIKÁ KÚSOK NA MIERU</p>
           <h3>Jednoducho v troch krokoch</h3>
         </div>
-        <a class="home-process-card" href="#objednavka">
+        <button class="home-process-card is-active" type="button" data-process-step="measure" data-process-target="objednavka" aria-pressed="true">
           <span class="home-process-number">01</span>
-          <span class="home-process-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false">
-              <rect x="6" y="12" width="36" height="24" rx="6" fill="#fff" stroke="#b87582" stroke-width="2.5"/>
-              <path d="M13 18v10m7-10v6m7-6v10m7-10v6m7-6v10" fill="none" stroke="#96515e" stroke-linecap="round" stroke-width="2"/>
-              <circle cx="34" cy="24" r="3" fill="#edcdd2"/>
+          <span class="home-process-icon home-process-icon-measure" aria-hidden="true">
+            <svg viewBox="0 0 64 64" focusable="false">
+              <defs>
+                <linearGradient id="measureTapeYellow" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#ffe9a3"/>
+                  <stop offset=".55" stop-color="#f2cf68"/>
+                  <stop offset="1" stop-color="#dcb84d"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="32" cy="52" rx="25" ry="3" fill="#96515e" opacity=".10"/>
+              <g class="measure-tape-wind" transform="rotate(-7 32 32)">
+                <path d="M7 24h50v17H7z" fill="url(#measureTapeYellow)" stroke="#96515e" stroke-width="1.4" stroke-linejoin="round"/>
+                <g fill="none" stroke="#96515e" stroke-width=".9" stroke-linecap="round">
+                  <path d="M10 24v7m5-7v11m5-11v7m5-7v11m5-11v7m5-7v11m5-11v7m5-7v11m5-11v7m5-7v11"/>
+                </g>
+                <g fill="#96515e" font-family="Arial, sans-serif" font-size="4.5" font-weight="700">
+                  <text x="9" y="38">10</text>
+                  <text x="18" y="38">20</text>
+                  <text x="28" y="38">30</text>
+                  <text x="38" y="38">40</text>
+                  <text x="48" y="38">50</text>
+                </g>
+                <path d="M57 24v17" fill="none" stroke="#96515e" stroke-width="1.8"/>
+                <circle cx="57" cy="32.5" r="1.2" fill="#96515e"/>
+              </g>
             </svg>
           </span>
-          <span class="home-process-copy"><strong>Zmeriame</strong><small>Začíname pohodlím vášho psíka</small></span>
+          <span class="home-process-copy"><strong>Zmeranie</strong><small>Správne rozmery a pohodlie psíka</small></span>
           <span class="home-process-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-process-card home-process-card-with-photo" href="#objednavka">
+        </button>
+        <button class="home-process-card" type="button" data-process-step="order" data-process-target="objednavka" aria-pressed="false">
           <span class="home-process-number">02</span>
-          <img class="home-process-photo" src="img/latky pekne.avif" alt="Výber farebných látok na oblečenie pre psov" loading="lazy">
-          <span class="home-process-copy"><strong>Vyberieme</strong><small>Farbu, materiál aj štýl</small></span>
+          <span class="home-process-icon home-process-icon-order" aria-hidden="true">
+            <svg viewBox="0 0 64 64" focusable="false">
+              <defs>
+                <linearGradient id="orderPaper" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#fff"/>
+                  <stop offset="1" stop-color="#f4ece8"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="32" cy="55" rx="22" ry="4" fill="#96515e" opacity=".10"/>
+              <rect x="12" y="8" width="40" height="47" rx="8" fill="url(#orderPaper)" stroke="#d9b7bc" stroke-width="1.5"/>
+              <path d="M21 18h22M21 27h15M21 36h18" fill="none" stroke="#b87582" stroke-width="2.5" stroke-linecap="round"/>
+              <circle class="order-swatch" cx="22" cy="43" r="5" fill="#b87582"/>
+              <circle cx="33" cy="43" r="5" fill="#75866b"/>
+              <circle cx="44" cy="43" r="5" fill="#d3b27a"/>
+              <g class="order-check">
+                <circle cx="48" cy="49" r="9" fill="#75866b"/>
+                <path d="m44 49 3 3 6-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </span>
+          <span class="home-process-copy"><strong>Objednanie</strong><small>Vyberiete farbu, látku a štýl</small></span>
           <span class="home-process-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="home-process-card" href="#objednavka">
+        </button>
+        <button class="home-process-card" type="button" data-process-step="sewing" data-process-target="produkty" aria-pressed="false">
           <span class="home-process-number">03</span>
           <span class="home-process-icon home-process-icon-sewing" aria-hidden="true">
-            <svg viewBox="0 0 48 48" focusable="false">
-              <path d="M15 38 31 10m-3 2 7 4M12 38l7-1-4-5zM10 19c4 0 6 3 10 3s6-3 10-3 6 3 10 3" fill="none" stroke="#75866b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
-              <circle cx="30" cy="12" r="2" fill="#d38c91"/>
+            <svg viewBox="0 0 64 64" focusable="false">
+              <defs>
+                <linearGradient id="clothGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#e4ecde"/>
+                  <stop offset="1" stop-color="#9aac91"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="32" cy="54" rx="23" ry="5" fill="#75866b" opacity=".12"/>
+              <path d="M16 17h20c9 0 15 7 15 16v16H20V31c0-8-2-11-4-14z" fill="#fdfdfb" stroke="#75866b" stroke-width="1.5"/>
+              <path d="M20 20c7 0 12 5 12 12v17H20z" fill="url(#clothGradient)" opacity=".95"/>
+              <path d="M32 31h16c2 0 3 2 3 4v8H32z" fill="#75866b" opacity=".18"/>
+              <circle cx="23" cy="27" r="3" fill="#96515e"/>
+              <g class="sewing-needle">
+                <path d="M37 15 50 45" fill="none" stroke="#96515e" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="51" cy="48" r="3" fill="#fff" stroke="#96515e" stroke-width="1.5"/>
+              </g>
+              <path class="sewing-thread" d="M51 48c-8 2-11-4-18-2-5 2-8 1-12-2" fill="none" stroke="#96515e" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
           </span>
-          <span class="home-process-copy"><strong>Ušijeme</strong><small>Jedinečný kúsok na mieru</small></span>
+          <span class="home-process-copy"><strong>Šitie</strong><small>Precízne ušijeme váš jedinečný kúsok</small></span>
           <span class="home-process-arrow" aria-hidden="true">→</span>
-        </a>
+        </button>
+        <p class="home-process-feedback" aria-live="polite">1. Zmeranie: správne rozmery a pohodlie psíka.</p>
       </div>
     </section>
 
     <section class="page-section" id="produkty-page" hidden>
       <div class="page-heading product-hero">
+        <div class="product-hero-brand" aria-label="Veliza krajčírstvo na mieru">
+          <span>KRAJČÍRSTVO</span>
+          <strong>VELIZA</strong>
+        </div>
         <div class="product-hero-copy">
           <h1><span class="heading-icon heading-icon-paw" aria-hidden="true">●</span>Produkty</h1>
           <ul>
             <li>Pozrite si dostupné farby materiálov.</li>
-            <li>Prezrite si galériu oblečenia ušitého na mieru.</li>
+            <li class="product-mission">
+              <svg class="product-paw" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <ellipse cx="11" cy="17" rx="5" ry="7"/>
+                <ellipse cx="21" cy="12" rx="5" ry="7"/>
+                <ellipse cx="31" cy="12" rx="5" ry="7"/>
+                <ellipse cx="39" cy="17" rx="5" ry="7"/>
+                <path d="M24 20c-7 0-12 6-12 13 0 5 4 8 9 6 2-.8 4-.8 6 0 5 2 9-1 9-6 0-7-5-13-12-13z"/>
+              </svg>
+              <span>Oblečenie na mieru podľa vašich predstáv</span>
+              <svg class="product-paw" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <ellipse cx="11" cy="17" rx="5" ry="7"/>
+                <ellipse cx="21" cy="12" rx="5" ry="7"/>
+                <ellipse cx="31" cy="12" rx="5" ry="7"/>
+                <ellipse cx="39" cy="17" rx="5" ry="7"/>
+                <path d="M24 20c-7 0-12 6-12 13 0 5 4 8 9 6 2-.8 4-.8 6 0 5 2 9-1 9-6 0-7-5-13-12-13z"/>
+              </svg>
+            </li>
           </ul>
           <svg class="dachshund-illustration" viewBox="0 0 320 240" aria-hidden="true" focusable="false">
             <ellipse cx="160" cy="210" rx="125" ry="15" fill="#2f3b3d" opacity=".16"/>
@@ -314,7 +484,23 @@
         <p class="swatch-feedback" aria-live="polite">Kliknite na farbu: vloží sa do objednávky.</p>
       </div>
 
-      <h2 class="gallery-heading" id="product-gallery">OBLEČENIE NA MIERU PODĽA VAŠICH PREDSTÁV</h2>
+      <h2 class="gallery-heading" id="product-gallery">
+        <svg class="gallery-heading-paw" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <ellipse cx="11" cy="17" rx="5" ry="7"/>
+          <ellipse cx="21" cy="12" rx="5" ry="7"/>
+          <ellipse cx="31" cy="12" rx="5" ry="7"/>
+          <ellipse cx="39" cy="17" rx="5" ry="7"/>
+          <path d="M24 20c-7 0-12 6-12 13 0 5 4 8 9 6 2-.8 4-.8 6 0 5 2 9-1 9-6 0-7-5-13-12-13z"/>
+        </svg>
+        <span>OBLEČENIE NA MIERU PODĽA VAŠICH PREDSTÁV</span>
+        <svg class="gallery-heading-paw gallery-heading-paw-right" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <ellipse cx="11" cy="17" rx="5" ry="7"/>
+          <ellipse cx="21" cy="12" rx="5" ry="7"/>
+          <ellipse cx="31" cy="12" rx="5" ry="7"/>
+          <ellipse cx="39" cy="17" rx="5" ry="7"/>
+          <path d="M24 20c-7 0-12 6-12 13 0 5 4 8 9 6 2-.8 4-.8 6 0 5 2 9-1 9-6 0-7-5-13-12-13z"/>
+        </svg>
+      </h2>
       <div class="product-gallery">
         <a class="gallery-card" href="img/pes4.png" target="_blank" rel="noopener">
           <div class="gallery-art art-coat">
@@ -369,14 +555,18 @@
 
     <section class="page-section order-page" id="objednavka-page" hidden>
       <div class="order-hero">
+        <div class="order-hero-brand" aria-label="Veliza krajčírstvo na mieru">
+          <span>KRAJČÍRSTVO</span>
+          <strong>VELIZA</strong>
+        </div>
         <div class="order-hero-content">
           <h1>Objednanie na mieru</h1>
-          <p>Vyplňte objednávkový formulár a jednoducho si objednajte ušité oblečenie na mieru. K našim službám si môžete objednať pohodlný spôsob vzorky.</p>
+          <p>Objednávkový formulár nájdete nižšie na tejto stránke. Vyplňte ho a objednajte si oblečenie ušité na mieru.</p>
           <a class="primary-button order-hero-cta" href="#order-form">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M12 4v16m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
             </svg>
-            Objednať teraz
+            Prejsť na formulár
           </a>
         </div>
       </div>
@@ -431,6 +621,12 @@
         </aside>
       </div>
 
+      <div class="order-form-location" role="note">
+        <span class="order-form-location-arrow" aria-hidden="true">↓</span>
+        <p><strong>Objednávací formulár nájdete nižšie</strong><small>Pokračujte nadol alebo prejdite priamo k formuláru.</small></p>
+        <a href="#order-form">Prejsť k formuláru <span aria-hidden="true">↓</span></a>
+      </div>
+
       <div class="order-progress" aria-label="Priebeh objednávky">
         <span class="progress-step active" aria-current="step"><b>1</b><small>Vaše údaje</small></span>
         <span class="progress-step"><b>2</b><small>Miery psíka</small></span>
@@ -438,7 +634,14 @@
         <span class="progress-step"><b>4</b><small>Doručenie</small></span>
       </div>
 
-      <form class="order-form" id="order-form">
+      <form class="order-form" id="order-form" data-step="1">
+        <div class="order-paw-decoration" aria-hidden="true">
+          <svg class="order-paw order-paw-one" viewBox="0 0 48 48"><use href="#icon-paw"></use></svg>
+          <svg class="order-paw order-paw-two" viewBox="0 0 48 48"><use href="#icon-paw"></use></svg>
+          <svg class="order-paw order-paw-three" viewBox="0 0 48 48"><use href="#icon-paw"></use></svg>
+          <svg class="order-paw order-paw-four" viewBox="0 0 48 48"><use href="#icon-paw"></use></svg>
+          <svg class="order-paw order-paw-five" viewBox="0 0 48 48"><use href="#icon-paw"></use></svg>
+        </div>
         <div class="order-form-heading">
           <span class="order-form-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" focusable="false">
@@ -457,11 +660,11 @@
         </div>
         <fieldset id="order-fieldset-1">
           <legend>1. Základné informácie</legend>
-          <label>Vaše meno a priezvisko<input name="name" required></label>
-          <label>Email<input type="email" name="email" required></label>
-          <label>Telefón<input type="tel" name="phone" required></label>
-          <label>Meno psa<input name="dogName"></label>
-          <label>Rasa psa<input name="breed"></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg>Vaše meno a priezvisko</span><input name="name" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg>Email</span><input type="email" name="email" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-chat"></use></svg>Telefón</span><input type="tel" name="phone" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-paw"></use></svg>Meno psa</span><input name="dogName"></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-paw"></use></svg>Rasa psa</span><input name="breed"></label>
           <div class="order-step-actions">
             <button class="order-step-control order-step-next" type="button" data-order-next>Pokračovať <span aria-hidden="true">→</span></button>
           </div>
@@ -470,10 +673,10 @@
         <fieldset id="order-fieldset-2" hidden>
           <legend>2. Miery psíka</legend>
           <p class="wide-field">Ako správne zmerať? Pozrite si návod vyššie.</p>
-          <label>Obvod krku (cm)<input type="number" name="neck" min="1" required></label>
-          <label>Obvod hrudníka (cm)<input type="number" name="chest" min="1" required></label>
-          <label>Dĺžka chrbta (cm)<input type="number" name="length" min="1" required></label>
-          <label class="wide-field">Poznámky a miery navýše (voliteľné)<textarea name="measurements"></textarea></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-measure"></use></svg>Obvod krku (cm)</span><input type="number" name="neck" min="1" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-measure"></use></svg>Obvod hrudníka (cm)</span><input type="number" name="chest" min="1" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-measure"></use></svg>Dĺžka chrbta (cm)</span><input type="number" name="length" min="1" required></label>
+          <label class="wide-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg>Poznámky a miery navyše (voliteľné)</span><textarea name="measurements"></textarea></label>
           <div class="order-step-actions">
             <button class="order-step-control order-step-back" type="button" data-order-previous>Späť</button>
             <button class="order-step-control order-step-next" type="button" data-order-next>Pokračovať <span aria-hidden="true">→</span></button>
@@ -482,7 +685,7 @@
 
         <fieldset id="order-fieldset-3" hidden>
           <legend>3. Oblečenie</legend>
-          <label class="clothing-type-field">Typ oblečenia
+          <label class="clothing-type-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-shirt"></use></svg>Typ oblečenia</span>
             <select class="clothing-type-select" name="clothing" required>
               <option value="" disabled selected>Vyberte typ oblečenia</option>
               <option>Sveter</option>
@@ -499,19 +702,27 @@
             </select>
             <small>Vyberte jeden typ oblečenia. Pri možnosti Iné doplňte predstavu do poznámky.</small>
           </label>
-          <label>Farba<input name="color" placeholder="Napr. tmavoružová"></label>
-          <label>Materiál
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-sparkles"></use></svg>Farba</span><input name="color" placeholder="Napr. tmavoružová"></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-fabric"></use></svg>Materiál</span>
             <select name="material">
               <option value="">Vyberte materiál</option>
-              <option>Funkčný svetr</option>
-              <option>Teplá mikina</option>
-              <option>Zateplený sveter</option>
-              <option>Ľahká mikina</option>
-              <option>Jesený kabátik</option>
-              <option>Nepromokavá bunda</option>
+              <option>Bavlna</option>
+              <option>Bavlnený úplet</option>
+              <option>Polyester</option>
+              <option>Fleece / flís (polyester)</option>
+              <option>Softshell</option>
+              <option>Nepremokavá látka s membránou</option>
+              <option>Mikroplyš (Minky)</option>
+              <option>Vlna</option>
+              <option>Akryl</option>
+              <option>Viskóza</option>
+              <option>Polyamid (nylon)</option>
+              <option>Zmesová látka s elastanom</option>
+              <option>Iný materiál</option>
             </select>
+            <small>Ak máte inú predstavu, uveďte konkrétny materiál v podrobnostiach nižšie.</small>
           </label>
-          <label class="wide-field">Podrobnosti podľa požiadavky<textarea name="details" placeholder="Pri možnosti Iné opíšte svoj návrh alebo strih."></textarea></label>
+          <label class="wide-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg>Podrobnosti podľa požiadavky</span><textarea name="details" placeholder="Pri možnosti Iné opíšte svoj návrh alebo strih."></textarea></label>
           <div class="order-step-actions">
             <button class="order-step-control order-step-back" type="button" data-order-previous>Späť</button>
             <button class="order-step-control order-step-next" type="button" data-order-next>Pokračovať <span aria-hidden="true">→</span></button>
@@ -520,10 +731,10 @@
 
         <fieldset id="order-fieldset-4" hidden>
           <legend>4. Dodacie údaje</legend>
-          <label>Adresa doručenia<input name="address" required></label>
-          <label>Mesto<input name="city" required></label>
-          <label>PSČ<input name="postcode" required></label>
-          <label>Krajina
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-box"></use></svg>Adresa doručenia</span><input name="address" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-box"></use></svg>Mesto</span><input name="city" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-box"></use></svg>PSČ</span><input name="postcode" required></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-box"></use></svg>Krajina</span>
             <select name="country">
               <option>Slovensko</option>
               <option>Česká republika</option>
@@ -814,6 +1025,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>

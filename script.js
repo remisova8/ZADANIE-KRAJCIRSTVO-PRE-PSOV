@@ -316,6 +316,56 @@ const colorInput = document.querySelector('#order-form input[name="color"]');
 const colorFeedback = [...document.querySelectorAll(".swatch-feedback")];
 const colorPrompt = "Kliknite na farbu: vloží sa do objednávky.";
 
+const ideaTransform = document.querySelector(".idea-transform");
+const ideaColors = [...document.querySelectorAll(".idea-color")];
+const ideaFeedback = document.querySelector(".idea-feedback");
+
+if (ideaTransform) {
+  ideaColors.forEach((button) => {
+    button.addEventListener("click", () => {
+      const color = button.dataset.ideaColor;
+      const colorName = button.getAttribute("aria-label");
+
+      ideaTransform.style.setProperty("--idea-color", color);
+      ideaColors.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      if (ideaFeedback) ideaFeedback.textContent = `Náhľad: ${colorName.toLowerCase()}`;
+    });
+  });
+}
+
+const processCards = [...document.querySelectorAll(".home-process-card")];
+const processFeedback = document.querySelector(".home-process-feedback");
+
+if (processCards.length) {
+  processCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      processCards.forEach((item) => {
+        const active = item === card;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      const stepCopy = {
+        measure: "1. Zmeranie: správne rozmery a pohodlie psíka.",
+        order: "2. Objednanie: vyberiete farbu, látku a štýl.",
+        sewing: "3. Šitie: precízne ušijeme váš jedinečný kúsok."
+      };
+      if (processFeedback) {
+        processFeedback.textContent = stepCopy[card.dataset.processStep] || "";
+      }
+
+      const targetRoute = card.dataset.processTarget;
+      if (targetRoute) {
+        window.setTimeout(() => navigateTo(targetRoute), 220);
+      }
+    });
+  });
+}
+
 function updateColorFeedback(message) {
   colorFeedback.forEach((feedback) => {
     feedback.textContent = message;
@@ -454,6 +504,7 @@ if (orderForm) {
       step.hidden = index !== stepIndex;
     });
     currentStep = stepIndex;
+    orderForm.dataset.step = String(stepIndex + 1);
     updateOrderProgress(stepIndex);
     fieldset.scrollIntoView({ behavior: "smooth", block: "center" });
 
@@ -503,6 +554,7 @@ if (orderForm) {
   });
 
   updateOrderProgress(currentStep);
+  orderForm.dataset.step = String(currentStep + 1);
 
   orderForm.querySelectorAll("input, select, textarea").forEach((control) => {
     const updateValidity = () => {
