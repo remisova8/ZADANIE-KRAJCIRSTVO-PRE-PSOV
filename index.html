@@ -9,13 +9,15 @@
   <link rel="shortcut icon" type="image/svg+xml" href="./favicon.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=39">
+  <link rel="preload" as="image" href="img/hero-fotka-optimalizovana.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=66">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#domov" aria-label="Krajčírstvo Veliza – Domov">
-      <img src="img/logo.png" alt="Logo krajčírstva Veliza">
+      <img src="img/logo.png" width="1254" height="1254" alt="Logo krajčírstva Veliza" decoding="async" fetchpriority="low">
+      <span class="brand-name" aria-hidden="true">VELIZA</span>
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
@@ -42,6 +44,11 @@
       <h2 id="account-menu-title">Môj účet</h2>
       <strong class="account-menu-name" id="account-menu-name"></strong>
       <a class="account-menu-email" id="account-menu-email"></a>
+      <div class="account-orders">
+        <h3>Vaše objednávky</h3>
+        <ul class="account-orders-list" id="account-orders-list"></ul>
+        <p class="account-orders-message" id="account-orders-message"></p>
+      </div>
       <button class="account-menu-logout" id="account-logout" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M10 5H5v14h5m4-11 4 4-4 4m4-4H9" />
@@ -133,7 +140,7 @@
     <section class="materials-preview" id="produkty" aria-label="Ukážka krajčírstva a farieb materiálov">
       <div class="material-gallery">
         <a class="sample-card sample-card-measure" href="#objednavka" aria-label="Objednať oblečenie podľa mier psíka">
-          <img class="sample-card-photo" src="img/ruzovy meter.avif" alt="Ružový krajčírsky meter na meranie psíka" loading="lazy">
+          <img class="sample-card-photo" src="img/ruzovy meter.avif" alt="Ružový krajčírsky meter na meranie psíka" loading="lazy" decoding="async">
           <span class="sample-card-top"><span>MERANIE</span><b>01</b></span>
           <span class="sample-card-copy"><strong>Strih na mieru</strong><small>Podľa mier vášho psíka</small></span>
           <span class="sample-card-arrow" aria-hidden="true">↗</span>
@@ -152,7 +159,7 @@
           <span class="sample-card-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="sample-card sample-card-sewing" href="#objednavka" aria-label="Objednať ručne šité oblečenie">
-          <img class="sample-card-photo" src="img/ruzove noznice.avif" alt="Ružové krajčírske nožnice na šitie oblečenia" loading="lazy">
+          <img class="sample-card-photo" src="img/ruzove noznice.avif" alt="Ružové krajčírske nožnice na šitie oblečenia" loading="lazy" decoding="async">
           <span class="sample-card-top"><span>ATELIÉR</span><b>03</b></span>
           <span class="sample-card-copy"><strong>Ručné šitie</strong><small>S láskou pre vášho psíka</small></span>
           <span class="sample-card-arrow" aria-hidden="true">↗</span>
@@ -187,7 +194,8 @@
           <button class="swatch wine" type="button" data-color="Vínová"></button>
           <button class="swatch cognac" type="button" data-color="Koňaková"></button>
         </div>
-        <p class="swatch-feedback" aria-live="polite">Kliknite na farbu: vloží sa do objednávky.</p>
+        <p class="swatch-feedback" aria-live="polite">Vyberte jednu alebo viac farieb. Opätovným kliknutím farbu odoberiete; výber sa prenesie do formulára.</p>
+        <button class="primary-button materials-form-preview" type="button" data-preview-order-colors>Náhľad vo formulári objednávky <span aria-hidden="true">↗</span></button>
       </aside>
     </section>
 
@@ -237,16 +245,16 @@
               <svg viewBox="0 0 70 70" focusable="false">
                 <defs>
                   <linearGradient id="fabricGradient" x1="0" y1="0" x2=".8" y2="1">
-                    <stop stop-color="#f8dfe2"/>
-                    <stop offset=".55" stop-color="#c98b96"/>
-                    <stop offset="1" stop-color="#96515e"/>
+                    <stop stop-color="var(--idea-fabric-light, #f8dfe2)"/>
+                    <stop offset=".55" stop-color="var(--idea-fabric-mid, #c98b96)"/>
+                    <stop offset="1" stop-color="var(--idea-fabric-dark, #96515e)"/>
                   </linearGradient>
                 </defs>
                 <ellipse cx="35" cy="57" rx="25" ry="5" fill="#aab09f" opacity=".25"/>
-                <path d="M14 18c12-8 30-7 43 2l-5 31c-13 8-30 7-42-1z" fill="url(#fabricGradient)" stroke="#96515e" stroke-width="1.5"/>
+                <path d="M14 18c12-8 30-7 43 2l-5 31c-13 8-30 7-42-1z" fill="url(#fabricGradient)" stroke="var(--idea-fabric-dark, #96515e)" stroke-width="1.5"/>
                 <path d="M20 21c8 7 22 9 32 2M17 31c11 8 25 10 38 2M15 41c12 8 27 10 37 2" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2"/>
-                <path d="M50 20c-5 11-7 22-5 31" fill="none" stroke="#7d4550" stroke-width="2" opacity=".28"/>
-                <circle class="fabric-thread" cx="19" cy="16" r="3" fill="#75866b"/>
+                <path d="M50 20c-5 11-7 22-5 31" fill="none" stroke="var(--idea-fabric-dark, #7d4550)" stroke-width="2" opacity=".28"/>
+                <circle class="fabric-thread" cx="19" cy="16" r="3" fill="var(--idea-fabric-mid, #75866b)"/>
               </svg>
               <small>LÁTKA</small>
             </span>
@@ -288,9 +296,9 @@
           </div>
           <div class="idea-colors" aria-label="Vyskúšajte farebný náhľad">
             <span>Skúste farbu</span>
-            <button type="button" class="idea-color is-active" data-idea-color="#b87582" style="--swatch: #b87582" aria-label="Ružová" aria-pressed="true"></button>
-            <button type="button" class="idea-color" data-idea-color="#75866b" style="--swatch: #75866b" aria-label="Zelená" aria-pressed="false"></button>
-            <button type="button" class="idea-color" data-idea-color="#d3b27a" style="--swatch: #d3b27a" aria-label="Béžová" aria-pressed="false"></button>
+            <button type="button" class="idea-color is-active" data-idea-color="#b87582" data-fabric-light="#f8dfe2" data-fabric-mid="#c98b96" data-fabric-dark="#96515e" style="--swatch: #b87582" aria-label="Ružová" aria-pressed="true"></button>
+            <button type="button" class="idea-color" data-idea-color="#75866b" data-fabric-light="#e4ecdf" data-fabric-mid="#91a58c" data-fabric-dark="#53664d" style="--swatch: #75866b" aria-label="Zelená" aria-pressed="false"></button>
+            <button type="button" class="idea-color" data-idea-color="#d3b27a" data-fabric-light="#f2e7d2" data-fabric-mid="#d3b27a" data-fabric-dark="#a17a3e" style="--swatch: #d3b27a" aria-label="Béžová" aria-pressed="false"></button>
           </div>
           <p class="idea-feedback" aria-live="polite">Náhľad: ružová</p>
         </div>
@@ -438,7 +446,7 @@
 
       <div class="products-materials">
         <h2>Farby materiálov</h2>
-        <p class="materials-note">Vyberte si z množstva dostupných farieb materiálov. Ak hľadáte konkrétny odtieň alebo látku, uveďte ho do poznámky k objednávke.</p>
+        <p class="materials-note">Vyberte jednu alebo viac farieb; opätovným kliknutím farbu odoberiete. Výber sa prenesie do formulára. Ak hľadáte konkrétny odtieň alebo látku, uveďte ich v poznámke k objednávke.</p>
         <div class="large-swatches" aria-label="Farby materiálov">
           <button class="large-swatch swatch-cream" type="button" data-color="Krémová"></button>
           <button class="large-swatch swatch-sand" type="button" data-color="Piesková"></button>
@@ -481,7 +489,8 @@
           <button class="large-swatch swatch-silver" type="button" data-color="Strieborná"></button>
           <button class="large-swatch swatch-rosewood" type="button" data-color="Staroružová"></button>
         </div>
-        <p class="swatch-feedback" aria-live="polite">Kliknite na farbu: vloží sa do objednávky.</p>
+        <p class="swatch-feedback" aria-live="polite">Vyberte jednu alebo viac farieb. Opätovným kliknutím farbu odoberiete; výber sa prenesie do formulára.</p>
+        <button class="primary-button materials-form-preview" type="button" data-preview-order-colors>Náhľad vo formulári objednávky <span aria-hidden="true">↗</span></button>
       </div>
 
       <h2 class="gallery-heading" id="product-gallery">
@@ -504,52 +513,60 @@
       <div class="product-gallery">
         <a class="gallery-card" href="img/pes4.png" target="_blank" rel="noopener">
           <div class="gallery-art art-coat">
-            <img class="photo-sharpened" src="img/pes4.png" alt="Chrt v béžovom kabátiku na mieru" loading="lazy">
+            <img class="photo-sharpened" src="img/pes4.png" alt="Chrt v béžovom kabátiku na mieru" loading="lazy" decoding="async">
             <span>Vesta podľa predstáv zákazníka</span>
           </div>
         </a>
         <a class="gallery-card" href="img/pes%205.png" target="_blank" rel="noopener">
           <div class="gallery-art art-wear">
-            <img class="photo-sharpened" src="img/pes 5.png" alt="Čierny pes v červenom kabátiku počas skoku v prírode" loading="lazy">
+            <img class="photo-sharpened" src="img/pes 5.png" alt="Čierny pes v červenom kabátiku počas skoku v prírode" loading="lazy" decoding="async">
             <span>Elegantný a funkčný kabát</span>
           </div>
         </a>
         <a class="gallery-card" href="img/pes6.jpg" target="_blank" rel="noopener">
           <div class="gallery-art art-fit">
-            <img src="img/pes6.jpg" alt="Jazvečík v svetlom svetri s modrými pruhmi" loading="lazy">
+            <img src="img/pes6.jpg" alt="Jazvečík v svetlom svetri s modrými pruhmi" loading="lazy" decoding="async">
             <span>Mierne na mieru</span>
           </div>
         </a>
         <a class="gallery-card" href="img/pes3-optimalizovana.webp" target="_blank" rel="noopener">
           <div class="gallery-art art-sport">
-            <img src="img/pes3-optimalizovana.webp" alt="Welsh corgi v ružovom oblečení na mieru" loading="lazy">
+            <img src="img/pes3-optimalizovana.webp" alt="Welsh corgi v ružovom oblečení na mieru" loading="lazy" decoding="async">
             <span>Oblečenie podľa špeciálneho strihu</span>
           </div>
         </a>
         <a class="gallery-card" href="img/pes%20tricko.avif" target="_blank" rel="noopener">
           <div class="gallery-art">
-            <img class="photo-sharpened" src="img/pes tricko.avif" alt="Pes v tričku ušitom na mieru" loading="lazy">
+            <img class="photo-sharpened" src="img/pes tricko.avif" alt="Pes v tričku ušitom na mieru" loading="lazy" decoding="async">
             <span>Pohodlné tričko na mieru</span>
           </div>
         </a>
         <a class="gallery-card" href="img/pes%20v%20plastenke.avif" target="_blank" rel="noopener">
           <div class="gallery-art">
-            <img class="photo-sharpened" src="img/pes v plastenke.avif" alt="Pes v pláštenke do dažďa" loading="lazy">
+            <img class="photo-sharpened" src="img/pes v plastenke.avif" alt="Pes v pláštenke do dažďa" loading="lazy" decoding="async">
             <span>Pláštenka do dažďa</span>
           </div>
         </a>
         <a class="gallery-card" href="img/pes%20v%20funkncnej%20veste.avif" target="_blank" rel="noopener">
           <div class="gallery-art">
-            <img class="photo-sharpened" src="img/pes v funkncnej veste.avif" alt="Pes vo funkčnej veste" loading="lazy">
+            <img class="photo-sharpened" src="img/pes v funkncnej veste.avif" alt="Pes vo funkčnej veste" loading="lazy" decoding="async">
             <span>Funkčná vesta</span>
           </div>
         </a>
         <a class="gallery-card" href="img/chrt.avif" target="_blank" rel="noopener">
           <div class="gallery-art">
-            <img class="photo-sharpened" src="img/chrt.avif" alt="Chrt v oblečení ušitom na mieru" loading="lazy">
+            <img class="photo-sharpened" src="img/chrt.avif" alt="Chrt v oblečení ušitom na mieru" loading="lazy" decoding="async">
             <span>Špeciálny strih pre chrta</span>
           </div>
         </a>
+      </div>
+      <div class="product-order-cta">
+        <div>
+          <p>VYTVORTE SI VLASTNÝ KÚSOK</p>
+          <h2>Oblečenie ušité presne pre vášho psíka</h2>
+          <span>Vyberte farby a zadajte objednávku na mieru.</span>
+        </div>
+        <a class="primary-button" href="#objednavka">Objednať na mieru <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -561,7 +578,7 @@
         </div>
         <div class="order-hero-content">
           <h1>Objednanie na mieru</h1>
-          <p>Objednávkový formulár nájdete nižšie na tejto stránke. Vyplňte ho a objednajte si oblečenie ušité na mieru.</p>
+          <p>Toto je ukážkový formulár. Objednávka sa reálne neodošle ani nebude spracovaná a žiadny produkt sa nedoručí.</p>
           <a class="primary-button order-hero-cta" href="#order-form">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M12 4v16m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
@@ -616,7 +633,7 @@
             <li>Dĺžka chrbta</li>
           </ol>
           <div class="measure-art">
-            <img class="photo-sharpened" src="img/meranie.jfif" alt="Nákres s vyznačením obvodu krku, obvodu hrudníka a dĺžky chrbta psa" loading="lazy">
+            <img class="photo-sharpened" src="img/meranie.jfif" alt="Nákres s vyznačením obvodu krku, obvodu hrudníka a dĺžky chrbta psa" loading="lazy" decoding="async">
           </div>
         </aside>
       </div>
@@ -628,10 +645,10 @@
       </div>
 
       <div class="order-progress" aria-label="Priebeh objednávky">
-        <span class="progress-step active" aria-current="step"><b>1</b><small>Vaše údaje</small></span>
-        <span class="progress-step"><b>2</b><small>Miery psíka</small></span>
-        <span class="progress-step"><b>3</b><small>Oblečenie</small></span>
-        <span class="progress-step"><b>4</b><small>Doručenie</small></span>
+        <button class="progress-step active" type="button" data-order-step="0" aria-controls="order-fieldset-1" aria-current="step"><b>1</b><small>Vaše údaje</small></button>
+        <button class="progress-step" type="button" data-order-step="1" aria-controls="order-fieldset-2"><b>2</b><small>Miery psíka</small></button>
+        <button class="progress-step" type="button" data-order-step="2" aria-controls="order-fieldset-3"><b>3</b><small>Oblečenie</small></button>
+        <button class="progress-step" type="button" data-order-step="3" aria-controls="order-fieldset-4"><b>4</b><small>Doručenie</small></button>
       </div>
 
       <form class="order-form" id="order-form" data-step="1">
@@ -658,8 +675,9 @@
             <p>Vyplňte jednotlivé časti formulára. Ak máte špeciálnu predstavu, napíšte nám ju do poznámky.</p>
           </div>
         </div>
+        <p class="order-demo-disclaimer" role="note">Fiktívna ukážková stránka: objednávka sa reálne neodošle, nebude spracovaná a žiadny produkt vám nepríde.</p>
         <fieldset id="order-fieldset-1">
-          <legend>1. Základné informácie</legend>
+          <legend>Základné informácie</legend>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg>Vaše meno a priezvisko</span><input name="name" required></label>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-user"></use></svg>Email</span><input type="email" name="email" required></label>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-chat"></use></svg>Telefón</span><input type="tel" name="phone" required></label>
@@ -671,12 +689,17 @@
         </fieldset>
 
         <fieldset id="order-fieldset-2" hidden>
-          <legend>2. Miery psíka</legend>
+          <legend>Miery psíka</legend>
           <p class="wide-field">Ako správne zmerať? Pozrite si návod vyššie.</p>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-measure"></use></svg>Obvod krku (cm)</span><input type="number" name="neck" min="1" required></label>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-measure"></use></svg>Obvod hrudníka (cm)</span><input type="number" name="chest" min="1" required></label>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-measure"></use></svg>Dĺžka chrbta (cm)</span><input type="number" name="length" min="1" required></label>
-          <label class="wide-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg>Poznámky a miery navyše (voliteľné)</span><textarea name="measurements"></textarea></label>
+          <label class="wide-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg>Poznámky k mieram a návrhu (voliteľné)</span><textarea name="measurements" placeholder="Doplňujúce miery, želaný strih, umiestnenie farieb, vzor, ozdobné prvky alebo iné dôležité detaily."></textarea><small>Všetky doplňujúce informácie môžete uviesť spoločne v tomto jednom poli.</small></label>
+          <label class="wide-field order-attachment-field">
+            <span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg>Priložiť nákres alebo inšpiračnú fotku (voliteľné)</span>
+            <input class="order-attachment-input" type="file" name="designAttachments" accept="image/*,.pdf" multiple aria-describedby="design-attachment-hint">
+            <small id="design-attachment-hint">Vyberte obrázky alebo PDF. Popis a doplňujúce miery napíšte do jediného poľa poznámok. Prílohy sa v tejto ukážke nikam neodosielajú.</small>
+          </label>
           <div class="order-step-actions">
             <button class="order-step-control order-step-back" type="button" data-order-previous>Späť</button>
             <button class="order-step-control order-step-next" type="button" data-order-next>Pokračovať <span aria-hidden="true">→</span></button>
@@ -684,7 +707,7 @@
         </fieldset>
 
         <fieldset id="order-fieldset-3" hidden>
-          <legend>3. Oblečenie</legend>
+          <legend>Oblečenie</legend>
           <label class="clothing-type-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-shirt"></use></svg>Typ oblečenia</span>
             <select class="clothing-type-select" name="clothing" required>
               <option value="" disabled selected>Vyberte typ oblečenia</option>
@@ -702,7 +725,8 @@
             </select>
             <small>Vyberte jeden typ oblečenia. Pri možnosti Iné doplňte predstavu do poznámky.</small>
           </label>
-          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-sparkles"></use></svg>Farba</span><input name="color" placeholder="Napr. tmavoružová"></label>
+          <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-sparkles"></use></svg>Farby</span><input name="color" placeholder="Vyberte farby alebo ich napíšte"></label>
+          <p class="wide-field">Ak použijete viac farieb, v poznámke nižšie uveďte, kam ktorá patrí (napr. telo kabátika – ružová, lem – čierna).</p>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-fabric"></use></svg>Materiál</span>
             <select name="material">
               <option value="">Vyberte materiál</option>
@@ -722,7 +746,7 @@
             </select>
             <small>Ak máte inú predstavu, uveďte konkrétny materiál v podrobnostiach nižšie.</small>
           </label>
-          <label class="wide-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg>Podrobnosti podľa požiadavky</span><textarea name="details" placeholder="Pri možnosti Iné opíšte svoj návrh alebo strih."></textarea></label>
+          <label class="wide-field"><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-note"></use></svg>Poznámka k farbám a podrobnostiam</span><textarea name="details" placeholder="Uveďte, kam patrí ktorá farba (napr. telo kabátika – ružová, lem a kapucňa – čierna). Ďalšie požiadavky na strih môžete doplniť tiež."></textarea></label>
           <div class="order-step-actions">
             <button class="order-step-control order-step-back" type="button" data-order-previous>Späť</button>
             <button class="order-step-control order-step-next" type="button" data-order-next>Pokračovať <span aria-hidden="true">→</span></button>
@@ -730,7 +754,7 @@
         </fieldset>
 
         <fieldset id="order-fieldset-4" hidden>
-          <legend>4. Dodacie údaje</legend>
+          <legend>Dodacie údaje</legend>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-box"></use></svg>Adresa doručenia</span><input name="address" required></label>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-box"></use></svg>Mesto</span><input name="city" required></label>
           <label><span class="order-field-label"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-box"></use></svg>PSČ</span><input name="postcode" required></label>
@@ -740,10 +764,17 @@
               <option>Česká republika</option>
             </select>
           </label>
+          <div class="order-payment-info wide-field" role="note" aria-labelledby="order-payment-title">
+            <span class="order-payment-icon" aria-hidden="true">€</span>
+            <div>
+              <strong id="order-payment-title">Platobný spôsob</strong>
+              <p><b>Platba na dobierku</b> – iný spôsob platby momentálne nie je dostupný.</p>
+            </div>
+          </div>
           <label class="consent wide-field">
             <input type="checkbox" name="consent" value="accepted" required aria-describedby="consent-hint">
-            <span class="consent-copy">Súhlasím s podmienkami objednávky a spracovaním osobných údajov.
-              <small id="consent-hint">Zaškrtnutie je povinné na dokončenie objednávky.</small>
+            <span class="consent-copy">Rozumiem, že ide o fiktívnu objednávku a formulár nič reálne neodosiela.
+              <small id="consent-hint">Zaškrtnutie je potrebné na zobrazenie ukážkového potvrdenia.</small>
             </span>
           </label>
           <div class="order-step-actions">
@@ -758,32 +789,72 @@
     </section>
 
     <section class="page-section pricing-page" id="cennik-page" hidden>
-      <h1><span class="heading-icon heading-icon-fabric" aria-hidden="true">€</span>Cenník</h1>
-      <p class="pricing-intro-copy">Orientačné ceny za oblečenie a doplnky šité s ohľadom na pohodlie vášho psíka.</p>
+      <div class="pricing-title-row">
+        <h1><span class="heading-icon heading-icon-fabric" aria-hidden="true">€</span>Cenník</h1>
+        <div class="pricing-title-ornament" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 48 48"><use href="#icon-paw"></use></svg>
+          <span></span>
+        </div>
+        <button class="pricing-guide-button" type="button" data-pricing-factors aria-controls="pricing-factors">
+          <span class="pricing-guide-icon" aria-hidden="true">↘</span>
+          <span>Čo ovplyvňuje cenu?</span>
+        </button>
+      </div>
+      <p class="pricing-intro-copy">Základné orientačné ceny za oblečenie a doplnky. Výsledná suma sa môže meniť podľa veľkosti psíka, materiálu a náročnosti úprav.</p>
       <div class="pricing-layout">
-        <table>
-          <thead>
-            <tr><th>Typ oblečenia</th><th>Cena (€)</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Pletený sveter</td><td>30</td></tr>
-            <tr><td>Teplá mikina</td><td>35</td></tr>
-            <tr><td>Zateplený sveter</td><td>40</td></tr>
-            <tr><td>Ľahká mikina</td><td>25</td></tr>
-            <tr><td>Jesený kabátik</td><td>35</td></tr>
-            <tr><td>Nepromokavá bunda</td><td>40</td></tr>
-            <tr><td>Zateplená bunda</td><td>50</td></tr>
-            <tr><td>Zimný kabát</td><td>60</td></tr>
-            <tr><td>Bavlnené tričko</td><td>20</td></tr>
-            <tr><td>Domáce pyžamo</td><td>25</td></tr>
-            <tr><td>Psia šatka</td><td>8</td></tr>
-            <tr><td>Postroj na mieru</td><td>15</td></tr>
-            <tr><td>Zákazkové šitie na mieru</td><td>25 €/hod</td></tr>
-          </tbody>
-        </table>
+        <section class="pricing-catalog" aria-label="Orientačné ceny produktov">
+          <article class="pricing-card">
+            <header class="pricing-card-heading">
+              <span class="pricing-card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#icon-shirt"></use></svg></span>
+              <div><h2>Svetre a mikiny</h2><p>Pohodlné kúsky na každý deň</p></div>
+            </header>
+            <ul class="pricing-list">
+              <li><span>Pletený sveter</span><strong>25 €</strong></li>
+              <li><span>Teplá mikina</span><strong>28 €</strong></li>
+              <li><span>Zateplený sveter</span><strong>32 €</strong></li>
+              <li><span>Ľahká mikina</span><strong>20 €</strong></li>
+            </ul>
+          </article>
 
-        <div class="pricing-factors">
-          <h2>Faktory ovplyvňujúce cenu</h2>
+          <article class="pricing-card pricing-card-weather">
+            <header class="pricing-card-heading">
+              <span class="pricing-card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#icon-fabric"></use></svg></span>
+              <div><h2>Kabáty a bundy</h2><p>Ochrana do každého počasia</p></div>
+            </header>
+            <ul class="pricing-list">
+              <li><span>Jesenný kabátik</span><strong>28 €</strong></li>
+              <li><span>Nepromokavá bunda</span><strong>35 €</strong></li>
+              <li><span>Zateplená bunda</span><strong>40 €</strong></li>
+              <li><span>Zimný kabát</span><strong>42 €</strong></li>
+            </ul>
+          </article>
+
+          <article class="pricing-card">
+            <header class="pricing-card-heading">
+              <span class="pricing-card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-paw"></use></svg></span>
+              <div><h2>Doplnky a ostatné</h2><p>Malé detaily pre pohodlie</p></div>
+            </header>
+            <ul class="pricing-list">
+              <li><span>Bavlnené tričko</span><strong>15 €</strong></li>
+              <li><span>Domáce pyžamo</span><strong>20 €</strong></li>
+              <li><span>Psia šatka</span><strong>6 €</strong></li>
+              <li><span>Postroj na mieru</span><strong>12 €</strong></li>
+            </ul>
+          </article>
+
+          <article class="pricing-card pricing-card-custom">
+            <span class="pricing-card-label">PODĽA VAŠEJ PREDSTAVY</span>
+            <header class="pricing-card-heading">
+              <span class="pricing-card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#icon-scissors"></use></svg></span>
+              <div><h2>Zákazkové šitie</h2><p>Originálny návrh na mieru</p></div>
+            </header>
+            <p class="pricing-custom-price"><strong>20 €</strong><span>/ hodina</span></p>
+          </article>
+        </section>
+
+        <aside class="pricing-factors" id="pricing-factors" tabindex="-1" aria-labelledby="pricing-factors-heading">
+          <h2 id="pricing-factors-heading">Faktory ovplyvňujúce cenu</h2>
           <ul class="factor-grid">
             <li>Veľkosť psa<svg class="factor-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-paw"></use></svg></li>
             <li>Špeciálny materiál<svg class="factor-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-fabric"></use></svg></li>
@@ -802,7 +873,7 @@
             <div>
               <strong>Každý kúsok je originál</strong>
               <p>Výslednú cenu prispôsobíme zvolenému typu, materiálu a náročnosti úprav.</p>
-            </div>
+            </aside>
             <a href="#objednavka">Zadať objednávku <span aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -871,14 +942,16 @@
             <path d="M13 16 9 11m50 6 4-5M60 49l5 2" fill="none" stroke="#d38c91" stroke-linecap="round" stroke-width="3"/>
           </svg>
         </div>
-        <p class="thanks-eyebrow">OBJEDNÁVKA NA MIERU</p>
-        <h1>Ďakujeme za vašu objednávku!</h1>
-        <h2>Váš nápad sa práve vydal na cestu do nášho ateliéru.</h2>
-        <p class="thanks-copy">Formulár je vyplnený. Ak budeme potrebovať doladiť miery alebo predstavu o oblečení, ozveme sa vám. Tešíme sa, že môžeme pripraviť niečo pohodlné pre vášho psíka.</p>
+        <p class="thanks-eyebrow">UKÁŽKOVÉ POTVRDENIE</p>
+        <h1>Fiktívna objednávka vytvorená</h1>
+        <h2 class="thanks-order-number">Číslo objednávky: <strong id="order-confirmation-number"></strong></h2>
+        <p class="order-demo-disclaimer" role="note">Upozornenie: toto je fiktívna demo stránka. Objednávka sa nikam neodoslala ani sa nebude spracúvať; platba neprebehne a žiadny produkt vám nepríde.</p>
+        <p class="thanks-account-status" id="order-account-status" aria-live="polite"></p>
+        <p class="thanks-copy">Toto potvrdenie slúži iba na ukážku formulára. Fiktívne číslo objednávky sa po prihlásení uloží v tomto prehliadači do profilu.</p>
         <div class="thanks-next-steps">
-          <div><b>01</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-checklist"></use></svg><strong>Prejdeme zadanie</strong><small>Skontrolujeme miery a vybrané detaily.</small></span></div>
-          <div><b>02</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-chat"></use></svg><strong>Doladíme predstavu</strong><small>V prípade otázok sa s vami spojíme.</small></span></div>
-          <div><b>03</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-needle"></use></svg><strong>Pustíme sa do šitia</strong><small>Váš jedinečný kúsok dostane tvar.</small></span></div>
+          <div><b>01</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-checklist"></use></svg><strong>Vygenerované číslo</strong><small>Slúži iba na ukážku prototypu.</small></span></div>
+          <div><b>02</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-chat"></use></svg><strong>Uloženie do profilu</strong><small>Ak ste prihlásený, uloží sa v tomto prehliadači.</small></span></div>
+          <div><b>03</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-needle"></use></svg><strong>Bez doručenia</strong><small>Nejde o skutočnú objednávku.</small></span></div>
         </div>
         <p class="signature">S láskou k psímu pohodliu <span aria-hidden="true">♥</span></p>
         <address>
@@ -893,6 +966,20 @@
       </div>
     </section>
   </main>
+
+  <div class="gallery-lightbox" id="gallery-lightbox" hidden>
+    <div class="gallery-lightbox-backdrop"></div>
+    <section class="gallery-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-caption" aria-describedby="gallery-lightbox-count">
+      <button class="gallery-lightbox-close" type="button" aria-label="Zavrieť fotogalériu">×</button>
+      <button class="gallery-lightbox-previous" type="button" aria-label="Predchádzajúca fotografia">‹</button>
+      <figure class="gallery-lightbox-figure">
+        <img class="gallery-lightbox-image" alt="" decoding="async">
+        <figcaption id="gallery-lightbox-caption"></figcaption>
+      </figure>
+      <button class="gallery-lightbox-next" type="button" aria-label="Nasledujúca fotografia">›</button>
+      <p class="gallery-lightbox-count" id="gallery-lightbox-count" aria-live="polite"></p>
+    </section>
+  </div>
 
   <div class="profile-modal" id="profil" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
     <div class="profile-backdrop"></div>
@@ -922,7 +1009,21 @@
             <span>Prihlásenie</span>
           </h2>
           <label>Email<input type="email" name="email" required></label>
-          <label>Heslo<input type="password" name="password" required></label>
+          <div class="password-field">
+            <label for="login-password">Heslo</label>
+            <span class="password-input-wrap">
+              <input id="login-password" type="password" name="password" required>
+              <button class="password-toggle" type="button" aria-controls="login-password" aria-label="Odkryť heslo" aria-pressed="false" data-password-toggle>
+                <svg class="eye-icon eye-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="eye-icon eye-icon-closed" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 3 21 21M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/>
+                </svg>
+              </button>
+            </span>
+          </div>
           <a class="forgot-link" href="#forgot">Zabudnuté heslo?</a>
           <button class="primary-button" type="submit">Prihlásiť sa</button>
           <p>Nemáte účet? <button class="text-button" type="button" data-focus-register>Zaregistrujte sa.</button></p>
@@ -939,8 +1040,36 @@
           <label>Meno<input name="name" required></label>
           <label>Priezvisko<input name="surname" required></label>
           <label>Email<input type="email" name="email" required></label>
-          <label>Heslo<input type="password" name="password" required></label>
-          <label>Potvrdenie hesla<input type="password" name="passwordConfirm" required></label>
+          <div class="password-field">
+            <label for="register-password">Heslo</label>
+            <span class="password-input-wrap">
+              <input id="register-password" type="password" name="password" required>
+              <button class="password-toggle" type="button" aria-controls="register-password" aria-label="Odkryť heslo" aria-pressed="false" data-password-toggle>
+                <svg class="eye-icon eye-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="eye-icon eye-icon-closed" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 3 21 21M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/>
+                </svg>
+              </button>
+            </span>
+          </div>
+          <div class="password-field">
+            <label for="register-password-confirm">Potvrdenie hesla</label>
+            <span class="password-input-wrap">
+              <input id="register-password-confirm" type="password" name="passwordConfirm" required>
+              <button class="password-toggle" type="button" aria-controls="register-password-confirm" aria-label="Odkryť heslo" aria-pressed="false" data-password-toggle>
+                <svg class="eye-icon eye-icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="eye-icon eye-icon-closed" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 3 21 21M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.5 4.5-1.2"/>
+                </svg>
+              </button>
+            </span>
+          </div>
           <button class="primary-button" type="submit">Registrovať</button>
         </form>
       </div>
@@ -970,7 +1099,7 @@
 
   <footer class="site-footer">
     <a class="footer-brand" href="#domov" aria-label="Domov">
-      <img src="img/logo.png" alt="Logo krajčírstva Veliza">
+      <img src="img/logo.png" width="1254" height="1254" alt="Logo krajčírstva Veliza" loading="lazy" decoding="async">
     </a>
 
     <nav class="footer-nav" aria-label="Navigácia v päte">
@@ -986,26 +1115,26 @@
     </a>
 
     <address class="contact">
-      <a class="contact-line" href="tel:+421907777777">
+      <button class="contact-line" type="button" data-contact-info="phone">
         <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M7.2 3.5h2.5l1.4 4.1-1.8 1.5a14 14 0 0 0 5.6 5.6l1.5-1.8 4.1 1.4v2.5a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5.2 5.7a2 2 0 0 1 2-2.2z" />
         </svg>
         <span>+421 907 777 777</span>
-      </a>
-      <a class="contact-line" href="mailto:krajcirstvo@veliza.sk">
+      </button>
+      <button class="contact-line" type="button" data-contact-info="email">
         <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="m4 7 8 6 8-6" />
         </svg>
         <span>krajcirstvo@veliza.sk</span>
-      </a>
-      <span class="contact-line">
+      </button>
+      <button class="contact-line" type="button" data-contact-info="address">
         <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z" />
           <circle cx="12" cy="10" r="2.5" />
         </svg>
         <span>Lapákova 8, 054 93</span>
-      </span>
+      </button>
     </address>
 
     <div class="social">
@@ -1025,6 +1154,29 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20"></script>
+  <div class="contact-info-modal" id="contact-info-modal" hidden>
+    <button class="contact-info-backdrop" type="button" data-close-contact-info aria-label="Zavrieť okno" tabindex="-1"></button>
+    <section class="contact-info-dialog" role="dialog" aria-modal="true" aria-labelledby="contact-info-title" aria-describedby="contact-info-disclaimer">
+      <button class="contact-info-close" type="button" data-close-contact-info aria-label="Zavrieť okno">×</button>
+      <div class="contact-info-art" aria-hidden="true">
+        <span class="contact-info-spark contact-info-spark-one">✦</span>
+        <span class="contact-info-spark contact-info-spark-two">✦</span>
+        <svg viewBox="0 0 100 100" focusable="false">
+          <circle class="contact-info-art-ring" cx="50" cy="50" r="43"/>
+          <use href="#icon-paw" x="22" y="22" width="56" height="56"/>
+        </svg>
+      </div>
+      <p class="contact-info-eyebrow">UKÁŽKOVÉ INFORMÁCIE</p>
+      <h2 id="contact-info-title">Kontakt</h2>
+      <p class="contact-info-value" id="contact-info-value"></p>
+      <p class="contact-info-disclaimer" id="contact-info-disclaimer">Toto sú fiktívne údaje pre ukážku stránky. Neodkazujú na skutočný kontakt a nič sa po kliknutí nikam neodosiela.</p>
+      <button class="contact-info-paw-close" type="button" data-close-contact-info>
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-paw"></use></svg>
+        Zavrieť labkou
+      </button>
+    </section>
+  </div>
+
+  <script src="script.js?v=29"></script>
 </body>
 </html>

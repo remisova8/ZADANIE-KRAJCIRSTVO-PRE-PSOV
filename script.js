@@ -7,12 +7,21 @@ const profileLink = document.querySelector(".profile-link");
 const accountMenu = document.querySelector("#account-menu");
 const accountMenuName = document.querySelector("#account-menu-name");
 const accountMenuEmail = document.querySelector("#account-menu-email");
+const accountOrdersList = document.querySelector("#account-orders-list");
+const accountOrdersMessage = document.querySelector("#account-orders-message");
 const accountLogout = document.querySelector("#account-logout");
 const profileForms = [...document.querySelectorAll(".profile-grid form")];
 const accountSuccessModal = document.querySelector("#account-success");
 const accountSuccessTitle = document.querySelector("#account-success-title");
 const accountSuccessCopy = document.querySelector("#account-success-copy");
+const contactInfoModal = document.querySelector("#contact-info-modal");
+const contactInfoTitle = document.querySelector("#contact-info-title");
+const contactInfoValue = document.querySelector("#contact-info-value");
+const orderEmailInput = document.querySelector('#order-form input[name="email"]');
+const orderConfirmationNumber = document.querySelector("#order-confirmation-number");
+const orderAccountStatus = document.querySelector("#order-account-status");
 const accountStorageKey = "veliza-account";
+const accountOrdersStoragePrefix = "veliza-orders:";
 
 const routes = new Set([
   "domov",
@@ -37,7 +46,55 @@ function readAuthenticatedAccount() {
   }
 }
 
+function getAccountOrdersStorageKey(email) {
+  return `${accountOrdersStoragePrefix}${encodeURIComponent(email.trim().toLowerCase())}`;
+}
+
+function readAccountOrders(email) {
+  const storedOrders = JSON.parse(localStorage.getItem(getAccountOrdersStorageKey(email)) || "[]");
+  if (!Array.isArray(storedOrders) || storedOrders.some((order) => (
+    !order
+    || typeof order.orderNumber !== "string"
+    || typeof order.createdAt !== "string"
+    || Number.isNaN(Date.parse(order.createdAt))
+  ))) {
+    throw new TypeError("Uložené objednávky majú neplatný formát.");
+  }
+  return storedOrders;
+}
+
+function saveAccountOrder(email, order) {
+  const orders = readAccountOrders(email);
+  orders.push(order);
+  localStorage.setItem(getAccountOrdersStorageKey(email), JSON.stringify(orders));
+}
+
+function setOrderEmail(email) {
+  if (!orderEmailInput) return;
+  orderEmailInput.value = email;
+  orderEmailInput.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
 let authenticatedAccount = readAuthenticatedAccount();
+
+function createFictionalOrderNumber() {
+  const timestamp = Date.now().toString(36).toUpperCase();
+  const suffix = Math.random().toString(36).slice(2, 7).padEnd(5, "0").toUpperCase();
+  return `VEL-${timestamp}-${suffix}`;
+}
+
+function showOrderConfirmation(orderNumber, savedToAccount) {
+  if (orderConfirmationNumber) orderConfirmationNumber.textContent = orderNumber;
+  if (!orderAccountStatus) return;
+
+  if (!authenticatedAccount) {
+    orderAccountStatus.textContent = "Nie ste prihlásený, preto sa číslo neukladá pod profil.";
+  } else if (savedToAccount) {
+    orderAccountStatus.textContent = `Fiktívne číslo je uložené v profile ${authenticatedAccount.email} v tomto prehliadači.`;
+  } else {
+    orderAccountStatus.textContent = "Číslo sa nepodarilo uložiť do profilu; toto demo objednávku nikam neodoslalo.";
+  }
+}
 
 function setMenuOpen(open) {
   if (!mainNav || !menuToggle) return;
@@ -56,6 +113,36 @@ function updateAccountMenu() {
     accountMenuEmail.textContent = authenticatedAccount?.email ?? "";
     accountMenuEmail.href = authenticatedAccount ? `mailto:${authenticatedAccount.email}` : "#";
   }
+
+  if (!accountOrdersList || !accountOrdersMessage) return;
+  accountOrdersList.replaceChildren();
+  if (!authenticatedAccount) {
+    accountOrdersMessage.textContent = "";
+    return;
+  }
+
+  try {
+    const orders = readAccountOrders(authenticatedAccount.email);
+    if (!orders.length) {
+      accountOrdersMessage.textContent = "Zatiaľ nemáte uložené žiadne fiktívne objednávky.";
+      return;
+    }
+
+    accountOrdersMessage.textContent = "";
+    orders.slice(-5).reverse().forEach((order) => {
+      const item = document.createElement("li");
+      const number = document.createElement("strong");
+      const date = document.createElement("time");
+      number.textContent = order.orderNumber;
+      date.dateTime = order.createdAt;
+      date.textContent = new Date(order.createdAt).toLocaleDateString("sk-SK");
+      item.append(number, date);
+      accountOrdersList.append(item);
+    });
+  } catch (error) {
+    console.error("Nepodarilo sa načítať fiktívne objednávky z tohto prehliadača.", error);
+    accountOrdersMessage.textContent = "Uložené objednávky sa nepodarilo načítať z tohto prehliadača.";
+  }
 }
 
 function setAuthenticatedAccount(account) {
@@ -63,14 +150,22 @@ function setAuthenticatedAccount(account) {
   try {
     localStorage.setItem(accountStorageKey, JSON.stringify(account));
   } catch {}
+  setOrderEmail(account.email);
   updateAccountMenu();
 }
 
 function clearAuthenticatedAccount() {
+  const previousEmail = authenticatedAccount?.email;
   authenticatedAccount = null;
   try {
     localStorage.removeItem(accountStorageKey);
   } catch {}
+  if (
+    previousEmail
+    && orderEmailInput?.value.trim().toLowerCase() === previousEmail.trim().toLowerCase()
+  ) {
+    setOrderEmail("");
+  }
   updateAccountMenu();
 }
 
@@ -118,6 +213,35 @@ function closeAccountSuccess() {
   accountSuccessModal.hidden = true;
   document.body.style.overflow = "";
   document.querySelector(".profile-link")?.focus({ preventScroll: true });
+}
+
+let contactInfoReturnFocus = null;
+
+function openContactInfo(trigger) {
+  if (!contactInfoModal || !contactInfoTitle || !contactInfoValue) return;
+
+  const contactDetails = {
+    phone: { title: "Telefón", value: "+421 907 777 777" },
+    email: { title: "E-mail", value: "krajcirstvo@veliza.sk" },
+    address: { title: "Adresa", value: "Lapákova 8, 054 93" }
+  };
+  const details = contactDetails[trigger.dataset.contactInfo];
+  if (!details) return;
+
+  contactInfoReturnFocus = trigger;
+  contactInfoTitle.textContent = details.title;
+  contactInfoValue.textContent = details.value;
+  contactInfoModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  contactInfoModal.querySelector(".contact-info-close")?.focus();
+}
+
+function closeContactInfo() {
+  if (!contactInfoModal || contactInfoModal.hidden) return;
+  contactInfoModal.hidden = true;
+  document.body.style.overflow = "";
+  contactInfoReturnFocus?.focus({ preventScroll: true });
+  contactInfoReturnFocus = null;
 }
 
 function showAccountSuccess(action) {
@@ -241,6 +365,19 @@ if (orderHeroCta && orderFormTarget) {
   });
 }
 
+const pricingFactorsButton = document.querySelector("[data-pricing-factors]");
+const pricingFactorsTarget = document.querySelector("#pricing-factors");
+
+if (pricingFactorsButton && pricingFactorsTarget) {
+  pricingFactorsButton.addEventListener("click", () => {
+    pricingFactorsTarget.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center"
+    });
+    pricingFactorsTarget.focus({ preventScroll: true });
+  });
+}
+
 const productHeroCta = document.querySelector(".product-hero-cta");
 const productGalleryTarget = document.querySelector("#product-gallery");
 
@@ -257,10 +394,124 @@ if (productHeroCta && productGalleryTarget) {
   });
 }
 
+const galleryCards = [...document.querySelectorAll(".gallery-card")];
+const galleryLightbox = document.querySelector("#gallery-lightbox");
+const galleryLightboxImage = galleryLightbox?.querySelector(".gallery-lightbox-image");
+const galleryLightboxCaption = galleryLightbox?.querySelector("#gallery-lightbox-caption");
+const galleryLightboxCount = galleryLightbox?.querySelector("#gallery-lightbox-count");
+const galleryLightboxClose = galleryLightbox?.querySelector(".gallery-lightbox-close");
+const galleryLightboxPrevious = galleryLightbox?.querySelector(".gallery-lightbox-previous");
+const galleryLightboxNext = galleryLightbox?.querySelector(".gallery-lightbox-next");
+const galleryLightboxBackdrop = galleryLightbox?.querySelector(".gallery-lightbox-backdrop");
+let activeGalleryIndex = 0;
+let galleryReturnFocus = null;
+
+function showGalleryImage(index) {
+  const card = galleryCards[index];
+  const source = card?.querySelector("img");
+  if (!card || !source || !galleryLightboxImage || !galleryLightboxCaption || !galleryLightboxCount) return;
+
+  activeGalleryIndex = index;
+  galleryLightboxImage.src = card.href;
+  galleryLightboxImage.alt = source.alt;
+  galleryLightboxCaption.textContent = card.querySelector(".gallery-art span")?.textContent.trim() || source.alt;
+  galleryLightboxCount.textContent = `${index + 1} / ${galleryCards.length}`;
+}
+
+function closeProductGallery() {
+  if (!galleryLightbox) return;
+  galleryLightbox.hidden = true;
+  document.body.style.overflow = "";
+  galleryReturnFocus?.focus({ preventScroll: true });
+  galleryReturnFocus = null;
+}
+
+function openGalleryImage(index) {
+  if (!galleryLightbox || !galleryCards.length) return;
+  galleryReturnFocus = galleryCards[index];
+  showGalleryImage(index);
+  galleryLightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+  galleryLightboxClose?.focus();
+}
+
+function stepGalleryImage(step) {
+  const nextIndex = (activeGalleryIndex + step + galleryCards.length) % galleryCards.length;
+  showGalleryImage(nextIndex);
+}
+
+galleryCards.forEach((card, index) => {
+  card.addEventListener("click", (event) => {
+    event.preventDefault();
+    openGalleryImage(index);
+  });
+});
+
+galleryLightboxClose?.addEventListener("click", closeProductGallery);
+galleryLightboxBackdrop?.addEventListener("click", closeProductGallery);
+galleryLightboxPrevious?.addEventListener("click", () => stepGalleryImage(-1));
+galleryLightboxNext?.addEventListener("click", () => stepGalleryImage(1));
+
 profileClose?.addEventListener("click", closeProfile);
 profileBackdrop?.addEventListener("click", closeProfile);
+document.querySelectorAll("[data-contact-info]").forEach((trigger) => {
+  trigger.addEventListener("click", () => openContactInfo(trigger));
+});
+contactInfoModal?.querySelectorAll("[data-close-contact-info]").forEach((button) => {
+  button.addEventListener("click", closeContactInfo);
+});
 
 document.addEventListener("keydown", (event) => {
+  if (contactInfoModal && !contactInfoModal.hidden) {
+    if (event.key === "Escape") {
+      closeContactInfo();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const controls = [...contactInfoModal.querySelectorAll('button:not([disabled]):not([tabindex="-1"])')];
+      const firstControl = controls[0];
+      const lastControl = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === firstControl) {
+        event.preventDefault();
+        lastControl.focus();
+      } else if (!event.shiftKey && document.activeElement === lastControl) {
+        event.preventDefault();
+        firstControl.focus();
+      }
+    }
+    return;
+  }
+
+  if (galleryLightbox && !galleryLightbox.hidden) {
+    if (event.key === "Escape") {
+      closeProductGallery();
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepGalleryImage(-1);
+      return;
+    }
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepGalleryImage(1);
+      return;
+    }
+    if (event.key === "Tab") {
+      const focusableControls = [galleryLightboxClose, galleryLightboxPrevious, galleryLightboxNext].filter(Boolean);
+      const firstControl = focusableControls[0];
+      const lastControl = focusableControls[focusableControls.length - 1];
+      if (event.shiftKey && document.activeElement === firstControl) {
+        event.preventDefault();
+        lastControl.focus();
+      } else if (!event.shiftKey && document.activeElement === lastControl) {
+        event.preventDefault();
+        firstControl.focus();
+      }
+    }
+  }
+
   if (event.key === "Escape") {
     if (accountMenu && !accountMenu.hidden) closeAccountMenu();
     if (accountSuccessModal && !accountSuccessModal.hidden) closeAccountSuccess();
@@ -275,6 +526,19 @@ accountSuccessModal?.querySelectorAll("[data-close-account-success]").forEach((b
 
 document.querySelector("[data-focus-register]")?.addEventListener("click", () => {
   document.querySelector("#register-form input")?.focus();
+});
+
+document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+  const input = document.getElementById(toggle.getAttribute("aria-controls"));
+  if (!(input instanceof HTMLInputElement)) return;
+
+  toggle.addEventListener("click", () => {
+    const reveal = input.type === "password";
+    input.type = reveal ? "text" : "password";
+    toggle.classList.toggle("is-visible", reveal);
+    toggle.setAttribute("aria-label", `${reveal ? "Skryť" : "Odkryť"} heslo`);
+    toggle.setAttribute("aria-pressed", String(reveal));
+  });
 });
 
 accountLogout?.addEventListener("click", () => {
@@ -314,7 +578,9 @@ document.querySelector("#register-form")?.addEventListener("submit", (event) => 
 const colorSwatches = [...document.querySelectorAll(".swatch[data-color], .large-swatch[data-color]")];
 const colorInput = document.querySelector('#order-form input[name="color"]');
 const colorFeedback = [...document.querySelectorAll(".swatch-feedback")];
-const colorPrompt = "Kliknite na farbu: vloží sa do objednávky.";
+const colorPrompt = "Vyberte jednu alebo viac farieb. Opätovným kliknutím farbu odoberiete.";
+const selectedColors = new Set();
+let syncingColorSelection = false;
 
 const ideaTransform = document.querySelector(".idea-transform");
 const ideaColors = [...document.querySelectorAll(".idea-color")];
@@ -327,12 +593,15 @@ if (ideaTransform) {
       const colorName = button.getAttribute("aria-label");
 
       ideaTransform.style.setProperty("--idea-color", color);
+      ideaTransform.style.setProperty("--idea-fabric-light", button.dataset.fabricLight);
+      ideaTransform.style.setProperty("--idea-fabric-mid", button.dataset.fabricMid);
+      ideaTransform.style.setProperty("--idea-fabric-dark", button.dataset.fabricDark);
       ideaColors.forEach((item) => {
         const active = item === button;
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
-      if (ideaFeedback) ideaFeedback.textContent = `Náhľad: ${colorName.toLowerCase()}`;
+      if (ideaFeedback) ideaFeedback.textContent = `Náhľad: ${colorName.toLowerCase()} látka a kabátik`;
     });
   });
 }
@@ -372,47 +641,70 @@ function updateColorFeedback(message) {
   });
 }
 
+function updateColorSwatches() {
+  colorSwatches.forEach((swatch) => {
+    const selected = selectedColors.has(swatch.dataset.color);
+    swatch.classList.toggle("is-selected", selected);
+    swatch.setAttribute("aria-pressed", String(selected));
+    swatch.setAttribute(
+      "aria-label",
+      `${selected ? "Odobrať" : "Vybrať"} farbu: ${swatch.dataset.color}`
+    );
+    swatch.title = `${selected ? "Odobrať" : "Vybrať"} farbu: ${swatch.dataset.color}`;
+  });
+}
+
 function restoreColorFeedback() {
-  const selected = colorSwatches.find((swatch) => swatch.classList.contains("is-selected"));
+  const selected = [...selectedColors];
   updateColorFeedback(
-    selected
-      ? `Vybraná: ${selected.dataset.color}`
+    selected.length
+      ? `Vybrané farby: ${selected.join(", ")}. Kliknutím farbu odoberiete.`
       : colorPrompt
   );
 }
 
+colorInput?.addEventListener("input", () => {
+  if (syncingColorSelection) return;
+  selectedColors.clear();
+  updateColorSwatches();
+  restoreColorFeedback();
+});
+
 colorSwatches.forEach((swatch) => {
   const colorName = swatch.dataset.color;
-  swatch.setAttribute("aria-label", `Vybrať farbu: ${colorName}`);
-  swatch.setAttribute("aria-pressed", "false");
-  swatch.title = colorName;
 
   swatch.addEventListener("pointerenter", () => {
-    updateColorFeedback(`Farba: ${colorName}`);
+    updateColorFeedback(
+      `Farba: ${colorName}. Kliknutím ju ${selectedColors.has(colorName) ? "odoberiete" : "pridáte"}.`
+    );
   });
   swatch.addEventListener("pointerleave", restoreColorFeedback);
   swatch.addEventListener("focus", () => {
-    updateColorFeedback(`Farba: ${colorName}`);
+    updateColorFeedback(
+      `Farba: ${colorName}. Kliknutím ju ${selectedColors.has(colorName) ? "odoberiete" : "pridáte"}.`
+    );
   });
   swatch.addEventListener("blur", restoreColorFeedback);
   swatch.addEventListener("click", () => {
-    colorSwatches.forEach((item) => {
-      const selected = item.dataset.color === colorName;
-      item.classList.toggle("is-selected", selected);
-      item.setAttribute("aria-pressed", String(selected));
-    });
+    if (selectedColors.has(colorName)) selectedColors.delete(colorName);
+    else selectedColors.add(colorName);
+    updateColorSwatches();
 
     if (colorInput) {
-      colorInput.value = colorName;
+      colorInput.value = [...selectedColors].join(", ");
+      syncingColorSelection = true;
       colorInput.dispatchEvent(new Event("input", { bubbles: true }));
+      syncingColorSelection = false;
     }
 
-    updateColorFeedback(`„${colorName}“ pridaná do objednávky.`);
+    restoreColorFeedback();
   });
 });
 
+updateColorSwatches();
+
 const orderForm = document.querySelector("#order-form");
-const orderProgress = document.querySelectorAll(".progress-step");
+const orderProgress = document.querySelectorAll(".order-progress .progress-step");
 const orderStepButtons = document.querySelectorAll(".order-step-button");
 
 if (orderForm) {
@@ -440,6 +732,13 @@ if (orderForm) {
   const cursor = document.createElement("span");
   cursor.className = "order-cursor";
   cursor.setAttribute("aria-hidden", "true");
+  const cursorPaw = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  cursorPaw.setAttribute("viewBox", "0 0 48 48");
+  cursorPaw.setAttribute("focusable", "false");
+  const cursorPawUse = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  cursorPawUse.setAttribute("href", "#icon-paw");
+  cursorPaw.append(cursorPawUse);
+  cursor.append(cursorPaw);
   document.body.appendChild(cursor);
 
   const cursorSurfaces = [orderForm, document.querySelector("#profil .profile-window")].filter(Boolean);
@@ -513,6 +812,32 @@ if (orderForm) {
     firstControl?.focus({ preventScroll: true });
   };
 
+  const resetOrderForm = () => {
+    orderForm.reset();
+    selectedColors.clear();
+    updateColorSwatches();
+    restoreColorFeedback();
+    orderForm.querySelectorAll(".is-valid").forEach((control) => {
+      control.classList.remove("is-valid");
+    });
+
+    currentStep = 0;
+    fieldsets.forEach((fieldset, index) => {
+      fieldset.hidden = index !== 0;
+    });
+    orderForm.dataset.step = "1";
+    updateOrderProgress(currentStep);
+    updateSubmitAvailability();
+    if (authenticatedAccount) setOrderEmail(authenticatedAccount.email);
+  };
+
+  document.querySelectorAll("[data-preview-order-colors]").forEach((button) => {
+    button.addEventListener("click", () => {
+      navigateTo("objednavka");
+      window.requestAnimationFrame(() => showOrderStep(2));
+    });
+  });
+
   const goToOrderStep = (stepIndex) => {
     if (!Number.isInteger(stepIndex) || stepIndex < 0 || stepIndex >= fieldsets.length) return;
 
@@ -526,6 +851,36 @@ if (orderForm) {
 
     showOrderStep(stepIndex);
   };
+
+  orderProgress.forEach((button) => {
+    button.addEventListener("click", () => {
+      goToOrderStep(Number(button.dataset.orderStep));
+    });
+  });
+
+  orderForm.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+    if (!(event.target instanceof HTMLInputElement)) return;
+    if (["button", "checkbox", "file", "radio", "reset", "submit"].includes(event.target.type)) return;
+
+    const fieldset = fieldsets[currentStep];
+    if (!fieldset?.contains(event.target)) return;
+
+    const controls = [...fieldset.querySelectorAll(
+      'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea'
+    )].filter((control) => !control.disabled);
+    const currentIndex = controls.indexOf(event.target);
+    if (currentIndex === -1) return;
+
+    event.preventDefault();
+    const nextControl = controls[currentIndex + 1];
+    if (nextControl) {
+      nextControl.focus();
+      return;
+    }
+
+    if (currentStep < fieldsets.length - 1) goToOrderStep(currentStep + 1);
+  });
 
   orderStepButtons.forEach((button) => {
     button.addEventListener("click", () => {
@@ -550,6 +905,23 @@ if (orderForm) {
       return;
     }
 
+    const orderNumber = createFictionalOrderNumber();
+    let savedToAccount = false;
+    if (authenticatedAccount) {
+      try {
+        saveAccountOrder(authenticatedAccount.email, {
+          orderNumber,
+          createdAt: new Date().toISOString()
+        });
+        savedToAccount = true;
+      } catch (error) {
+        console.error("Nepodarilo sa uložiť fiktívnu objednávku do profilu.", error);
+      }
+      updateAccountMenu();
+    }
+
+    showOrderConfirmation(orderNumber, savedToAccount);
+    resetOrderForm();
     navigateTo("dakujeme");
   });
 
@@ -564,6 +936,8 @@ if (orderForm) {
     control.addEventListener("change", updateValidity);
   });
 }
+
+if (authenticatedAccount) setOrderEmail(authenticatedAccount.email);
 
 function syncRouteFromLocation() {
   const route = window.location.hash.replace("#", "") || "domov";
