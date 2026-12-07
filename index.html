@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="img/hero-fotka-optimalizovana.webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=72">
+  <link rel="stylesheet" href="styles.css?v=73">
 </head>
 <body>
   <header class="site-header">
@@ -953,7 +953,7 @@
           <div><b>02</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-chat"></use></svg><strong>Uloženie do profilu</strong><small>Ak ste prihlásený, uloží sa v tomto prehliadači.</small></span></div>
           <div><b>03</b><span><svg class="thanks-step-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#icon-needle"></use></svg><strong>Bez doručenia</strong><small>Nejde o skutočnú objednávku.</small></span></div>
         </div>
-        <p class="signature">S láskou k psímu pohodliu <span aria-hidden="true">♥</span></p>
+        <p class="signature">S láskou ku psiemu pohodliu <span aria-hidden="true">♥</span></p>
         <address>
           <a href="tel:+421907777777">+421 907 777 777</a>
           <a href="mailto:krajcirstvo@veliza.sk">krajcirstvo@veliza.sk</a>
@@ -1024,7 +1024,7 @@
               </button>
             </span>
           </div>
-          <a class="forgot-link" href="#forgot">Zabudnuté heslo?</a>
+          <button class="forgot-link" type="button">Zabudnuté heslo?</button>
           <button class="primary-button" type="submit">Prihlásiť sa</button>
           <p>Nemáte účet? <button class="text-button" type="button" data-focus-register>Zaregistrujte sa.</button></p>
         </form>
@@ -1177,6 +1177,29 @@
     </section>
   </div>
 
-  <script src="script.js?v=29"></script>
+  <div class="contact-info-modal" id="password-help-modal" hidden>
+    <button class="contact-info-backdrop" type="button" data-close-password-help aria-label="Zavrieť okno" tabindex="-1"></button>
+    <section class="contact-info-dialog" role="dialog" aria-modal="true" aria-labelledby="password-help-title" aria-describedby="password-help-disclaimer">
+      <button class="contact-info-close" type="button" data-close-password-help aria-label="Zavrieť upozornenie">×</button>
+      <div class="contact-info-art" aria-hidden="true">
+        <span class="contact-info-spark contact-info-spark-one">✦</span>
+        <span class="contact-info-spark contact-info-spark-two">✦</span>
+        <svg viewBox="0 0 100 100" focusable="false">
+          <circle class="contact-info-art-ring" cx="50" cy="50" r="43"/>
+          <use href="#icon-paw" x="22" y="22" width="56" height="56"/>
+        </svg>
+      </div>
+      <p class="contact-info-eyebrow">UKÁŽKOVÁ STRÁNKA</p>
+      <h2 id="password-help-title">Zabudnuté heslo?</h2>
+      <p class="contact-info-value">Toto je fiktívna stránka.</p>
+      <p class="contact-info-disclaimer" id="password-help-disclaimer">Prihlasovanie je iba ukážkou. S fiktívnym heslom vám nemôžeme pomôcť, pretože účet ani heslo nie sú skutočné. Stránka slúži na predstavenie krajčírstva Veliza a jeho ponuky; zadané údaje sa nikam neposielajú.</p>
+      <button class="contact-info-paw-close" type="button" data-close-password-help>
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="#icon-paw"></use></svg>
+        Zavrieť labkou
+      </button>
+    </section>
+  </div>
+
+  <script src="script.js?v=31"></script>
 </body>
 </html>

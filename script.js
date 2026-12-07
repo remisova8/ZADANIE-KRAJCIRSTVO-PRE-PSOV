@@ -17,6 +17,7 @@ const accountSuccessCopy = document.querySelector("#account-success-copy");
 const contactInfoModal = document.querySelector("#contact-info-modal");
 const contactInfoTitle = document.querySelector("#contact-info-title");
 const contactInfoValue = document.querySelector("#contact-info-value");
+const passwordHelpModal = document.querySelector("#password-help-modal");
 const orderEmailInput = document.querySelector('#order-form input[name="email"]');
 const orderConfirmationNumber = document.querySelector("#order-confirmation-number");
 const orderAccountStatus = document.querySelector("#order-account-status");
@@ -216,6 +217,7 @@ function closeAccountSuccess() {
 }
 
 let contactInfoReturnFocus = null;
+let passwordHelpReturnFocus = null;
 
 function openContactInfo(trigger) {
   if (!contactInfoModal || !contactInfoTitle || !contactInfoValue) return;
@@ -239,9 +241,25 @@ function openContactInfo(trigger) {
 function closeContactInfo() {
   if (!contactInfoModal || contactInfoModal.hidden) return;
   contactInfoModal.hidden = true;
-  document.body.style.overflow = "";
+  document.body.style.overflow = profileModal && !profileModal.hidden ? "hidden" : "";
   contactInfoReturnFocus?.focus({ preventScroll: true });
   contactInfoReturnFocus = null;
+}
+
+function openPasswordHelp(trigger) {
+  if (!passwordHelpModal) return;
+  passwordHelpReturnFocus = trigger;
+  passwordHelpModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  passwordHelpModal.querySelector(".contact-info-close")?.focus();
+}
+
+function closePasswordHelp() {
+  if (!passwordHelpModal || passwordHelpModal.hidden) return;
+  passwordHelpModal.hidden = true;
+  document.body.style.overflow = profileModal && !profileModal.hidden ? "hidden" : "";
+  passwordHelpReturnFocus?.focus({ preventScroll: true });
+  passwordHelpReturnFocus = null;
 }
 
 function showAccountSuccess(action) {
@@ -460,16 +478,26 @@ document.querySelectorAll("[data-contact-info]").forEach((trigger) => {
 contactInfoModal?.querySelectorAll("[data-close-contact-info]").forEach((button) => {
   button.addEventListener("click", closeContactInfo);
 });
+document.querySelector(".forgot-link")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  openPasswordHelp(event.currentTarget);
+});
+passwordHelpModal?.querySelectorAll("[data-close-password-help]").forEach((button) => {
+  button.addEventListener("click", closePasswordHelp);
+});
 
 document.addEventListener("keydown", (event) => {
-  if (contactInfoModal && !contactInfoModal.hidden) {
+  const activeInfoModal = [contactInfoModal, passwordHelpModal]
+    .find((modal) => modal && !modal.hidden);
+  if (activeInfoModal) {
     if (event.key === "Escape") {
-      closeContactInfo();
+      if (activeInfoModal === passwordHelpModal) closePasswordHelp();
+      else closeContactInfo();
       return;
     }
 
     if (event.key === "Tab") {
-      const controls = [...contactInfoModal.querySelectorAll('button:not([disabled]):not([tabindex="-1"])')];
+      const controls = [...activeInfoModal.querySelectorAll('button:not([disabled]):not([tabindex="-1"])')];
       const firstControl = controls[0];
       const lastControl = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === firstControl) {

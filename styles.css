@@ -5231,6 +5231,16 @@ a {
   font-size: 14px;
 }
 
+.forgot-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .forgot-link:hover,
 .text-button:hover {
   color: #794a53;
