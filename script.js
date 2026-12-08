@@ -770,22 +770,19 @@ if (orderForm) {
   document.body.appendChild(cursor);
 
   const cursorSurfaces = [orderForm, document.querySelector("#profil .profile-window")].filter(Boolean);
-  let cursorPoint = { x: 0, y: 0 };
-  let cursorFrame = 0;
+  const supportsRawPointer = "onpointerrawupdate" in window;
+
+  const updateCursorPosition = (event) => {
+    cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+  };
 
   const moveCursor = (event) => {
-    cursorPoint = { x: event.clientX, y: event.clientY };
     const control = event.target instanceof Element
       ? event.target.closest("input, select, textarea, button, a")
       : null;
     cursor.classList.toggle("interactive", Boolean(control));
     cursor.classList.toggle("text-entry", Boolean(control?.matches('input:not([type="checkbox"]), textarea')));
-
-    if (cursorFrame) return;
-    cursorFrame = window.requestAnimationFrame(() => {
-      cursor.style.transform = `translate3d(${cursorPoint.x}px, ${cursorPoint.y}px, 0) translate(-50%, -50%)`;
-      cursorFrame = 0;
-    });
+    if (!supportsRawPointer) updateCursorPosition(event);
   };
 
   cursorSurfaces.forEach((surface) => {
@@ -794,8 +791,10 @@ if (orderForm) {
       cursor.classList.remove("visible", "active", "interactive", "text-entry");
     });
     surface.addEventListener("pointermove", moveCursor);
+    if (supportsRawPointer) surface.addEventListener("pointerrawupdate", updateCursorPosition);
     surface.addEventListener("pointerdown", (event) => {
       moveCursor(event);
+      updateCursorPosition(event);
       cursor.classList.add("active");
     });
     surface.addEventListener("pointerup", () => cursor.classList.remove("active"));
